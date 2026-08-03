@@ -183,7 +183,7 @@
   <h2>本月重點</h2>
   <ol>
     <li><strong>Qoome 客戶 RAG pipeline 修復</strong> — 抓出 2 個 production 資料完整性 bug（圖資料損毀、空章節產生幻覺摘要），從根因調查到 guard 設計到跟工程端 end-to-end 驗證（6/21-6/27）</li>
-    <li><strong>語音克隆方法論 R&D</strong>（creative-content-generator + Qoome persona 工作）— 跨數週研究「為何 AI 難以模仿特定人的寫作聲音」，結合 NLP 文獻 + 真實互動數據 + 手做評測工具，收斂成「voice profile → 平台改寫」兩階段方法論，同時套用在客戶 persona 案與個人聲音案</li>
+    <li><strong>語音複製方法論 R&D</strong>（creative-content-generator + Qoome persona 工作）— 跨數週研究「為何 AI 難以模仿特定人的寫作聲音」，結合 NLP 文獻 + 真實互動數據 + 手做評測工具，收斂成「voice profile → 平台改寫」兩階段方法論，同時套用在客戶 persona 案與個人聲音案</li>
     <li><strong>Internal design-ops repo「context bloat diet」</strong>（6/18-6/19）— 量測並砍掉每 session context 開銷 36-44%，加 lint gate 防回流；順手抓出一個團隊分析 pipeline 漏算多數貢獻者活動的 bug 並修復三層防呆</li>
     <li><strong>dotclaude 基礎設施大修</strong> — 5 個 nested repo subtree 拍平成單一 repo（6/9）、多帳號 SSH 設定、memory 格式遷移、cache 設定修正（省下實際 token 成本，6/22）</li>
     <li><strong>Instagram 數據深潛分析</strong>（creative-content-generator，6/17）— 分析公司 IG 帳號 3+ 年貼文歷史，控制變數後翻案原先「避開生活風格內容」的結論，出一份三語互動報告供 stakeholder 會議用</li>
@@ -274,13 +274,13 @@
 
 <div class="project work">
   <h3>creative-content-generator <span class="repo">karen-shen_tmemu/creative-content-generator</span> <span class="stat">23 commits</span></h3>
-  <p class="desc">內部行銷協作的 evaluation-driven AI 創意內容 POC；後來也變成個人聲音克隆方法論 R&D 的主場。</p>
+  <p class="desc">內部行銷協作的 evaluation-driven AI 創意內容 POC；後來也變成個人聲音複製方法論 R&D 的主場。</p>
   <ul>
     <li><strong>6/12-6/16</strong>：搭 repo + 7 輪提案 deck 迭代；轉向「用視覺品質 rubric 強化既有 IG 內容 skill」而非另起系統；做出獨立 HTML 評測工具</li>
     <li><strong>6/17</strong>：深度量化分析公司 IG 帳號 ~223 篇貼文（2022-2025）——輪播組互動率勝 reels（雖然 reels 觸及更高）；控制變數後翻案「避開生活風格內容」結論；出 8 圖表三語互動報告</li>
     <li><strong>6/19-6/21</strong>：延伸「風格模仿天花板」研究（AI 為何難模仿特定人聲音），寫成引文獻的正式報告</li>
     <li><strong>6/22</strong>：出「Lane B」——三語 blind stakeholder 評測頁（Google Apps Script + Sheets），部署成獨立公開 repo <code>insta-eval-poc</code></li>
-    <li><strong>6/25-6/26</strong>：轉向「個人聲音克隆」案例研究（用知名作家風格當驗證基準 + Karen 自己的聲音案並行）；手工建 30 篇 ~10,000 字語料並統計驗證；V0 三方 blind 評測（baseline AI / trained AI / 真人）結果接近平手，promote 出兩階段「voice profile → 平台改寫」架構</li>
+    <li><strong>6/25-6/26</strong>：轉向「個人聲音複製」案例研究（用知名作家風格當驗證基準 + Karen 自己的聲音案並行）；手工建 30 篇 ~10,000 字語料並統計驗證；V0 三方 blind 評測（baseline AI / trained AI / 真人）結果接近平手，promote 出兩階段「voice profile → 平台改寫」架構</li>
     <li><strong>6/29-6/30</strong>：V0 評測頁上線（隱性層 rubric）；V2 voice-writing skill（更銳利的「反預期收尾、不加正能量結尾」規則）+ baseline 比較確認 skill 真正價值在結構而非文采；開第二個聲音案例（同事案）+ 5 案 blind 評測頁</li>
   </ul>
 </div>
