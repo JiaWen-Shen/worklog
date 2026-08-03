@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>Worklog · 2026 年 7 月</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --fg: #1a1a1a;
+    --muted: #6b7280;
+    --accent-work: #2563eb;
+    --accent-personal: #059669;
+    --accent-archive: #9ca3af;
+    --border: #e5e7eb;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.7;
+    margin: 0;
+    padding: 40px 24px 80px;
+  }
+  .container { max-width: 880px; margin: 0 auto; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 40px; }
+  h1 { font-size: 32px; margin: 0 0 8px; font-weight: 700; letter-spacing: -0.02em; }
+  .subtitle { color: var(--muted); font-size: 14px; }
+  nav.month-nav { margin-top: 12px; font-size: 14px; }
+  nav.month-nav a { color: var(--muted); text-decoration: none; margin-right: 12px; }
+  nav.month-nav a:hover { color: var(--fg); }
+  nav.month-nav .current { color: var(--fg); font-weight: 600; }
+
+  .highlights {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 32px;
+  }
+  .highlights h2 { font-size: 16px; margin: 0 0 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+  .highlights ol { margin: 0; padding-left: 20px; }
+  .highlights li { margin-bottom: 6px; }
+
+  .usage-chart {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 40px;
+  }
+  .usage-chart h2 { font-size: 16px; margin: 0 0 4px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+  .usage-chart .note { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+  .usage-chart svg { width: 100%; height: auto; display: block; }
+  .usage-legend { display: flex; gap: 20px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .usage-legend .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: inherit;
+    margin-bottom: -1px;
+  }
+  .tab-btn:hover { color: var(--fg); }
+  .tab-btn.active { color: var(--fg); }
+  .tab-btn[data-tab="personal"].active { border-bottom-color: var(--accent-personal); }
+  .tab-btn[data-tab="work"].active { border-bottom-color: var(--accent-work); }
+  .tab-btn .count {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: normal;
+    margin-left: 4px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .project {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+  .project.work { border-left-color: var(--accent-work); }
+  .project.personal { border-left-color: var(--accent-personal); }
+  .project.archive { border-left-color: var(--accent-archive); opacity: 0.85; }
+  h4.archive-divider {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-archive);
+    border-top: 1px dashed var(--border);
+    padding-top: 20px;
+    margin: 28px 0 16px;
+    font-weight: 600;
+  }
+  h4.archive-divider::before { content: "▤ "; }
+  .project h3 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .project .repo {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: normal;
+  }
+  .project .desc {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 16px;
+    font-style: italic;
+  }
+  .project ul { margin: 0; padding-left: 20px; }
+  .project ul li { margin-bottom: 8px; }
+  .project ul ul { margin-top: 6px; padding-left: 18px; }
+  .project ul ul li { margin-bottom: 2px; font-size: 14px; color: #374151; }
+  .stat {
+    display: inline-block;
+    font-size: 12px;
+    background: #f3f4f6;
+    color: var(--muted);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: normal;
+  }
+  .methodology {
+    margin-top: 40px;
+    padding: 16px 20px;
+    background: #fafaf7;
+    border: 1px dashed var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .methodology summary { cursor: pointer; font-weight: 600; color: var(--fg); }
+  .methodology p, .methodology ul { margin: 8px 0; }
+  .methodology code { font-size: 12px; }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.9em;
+    background: #f3f4f6;
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  footer { margin-top: 60px; text-align: center; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>2026 年 7 月工作摘要</h1>
+  <div class="subtitle">Karen Shen · 共 10 個專案 · ~250 commits (no-merge, Karen author) · token/成本本月未計 <sup><a href="#token-note" style="color:var(--muted)">*</a></sup></div>
+  <nav class="month-nav">
+    <a href="index.html">← 月份索引</a>
+    <a href="2026-06.html">← 2026-06</a>
+    <span class="current">2026-07</span>
+  </nav>
+</header>
+
+<section class="highlights">
+  <h2>本月重點</h2>
+  <ol>
+    <li><strong>客戶語音複製——誠實撞上 prompt-only 天花板</strong>（7/26-27，Qoome iven-voice spike）— 客戶把 n8n PR 退回、要求改走 LangGraph 後，另闢旁路以 LangGraph 手搓 draft→gate→retry 核心，人工標 6 正/5 負 eval-set、跑 contrastive judge + n-gram 統計距離補測，誠實抓出「prompt-only 判準會撞上隱性層 30-40% 天花板」（呼應 EMNLP 2025 論述），拒絕硬 tune 到綠燈；接上 FastAPI sidecar 讓 draft-gate-retry 迴圈真的在客戶編輯台 UI 跑通。交付「兩個發現不是 bug 是結果」給客戶。</li>
+    <li><strong>MKT template refinement 6 週落地</strong>（7/7-7/24）— 從 Figma 品牌 moodboard 2×2 分佈圖，做到 14 卡三語 swipe survey web app（85 張圖 OCR 去識別品牌 + GitHub Actions repository_dispatch 直寄 email 的公開 repo 帶秘密 pattern），再到 8+1 份回覆的量化+質性分析頁（含 Pei 逐手法 designer opinion 協作機制）、Pei 收斂的 warm minimalism design language 頁、與新 IG mockup 提案頁——為 ME Support 一整條 workstream 建立可重用的 evaluation-driven 收斂 pipeline。</li>
+    <li><strong>AI environment healthcheck——從零建工具跑完 8 場訪談</strong>（7/22-7/29）— 為 AI ops squad 設計「訪談者跑一支、squad 成員收回跑另一支」的兩檔可攜工具（繞過 Gatekeeper / AirDrop / TCC 三層 macOS 權限雷）、自己 dogfood 抓修 4 個真 bug、8 場逐字稿 + 18 份機械檢測交叉出三層分類（Kaleida-specific / UXD-common / UXR）出成 healthcheck 分析報告。</li>
+    <li><strong>Case-Tom persona 專案完整收尾</strong>（7/1-7/5，creative-content-generator）— 20 輪 Turing test 61.5% 命中，反向解剖失敗樣本收斂出 V4/V5/V6 rule patch（列點節制、對仗句避免、事實不捏造 guard），成品包成 <code>tom-voice-reply</code> skill 交付客戶自用；同時把整套方法論寫成 21 頁 TM 內部分享簡報，deck 版型本身也套同一套 evaluation-driven 三批次流程 dogfood 收斂。</li>
+    <li><strong>vibe 容器 repo 拆解 + 47 repo 大盤點</strong>（7/21）— 用互動 Artifact 帶自己走完 47 個 repo 的 keep/archive 決策、archive 14 個、把散在 vibe 根目錄的內容分流到 <code>AI-design</code> / <code>dotclaude</code> / 新開的個人 <code>qoome</code> repo / global settings，最終讓 <code>karen-shen_tmemu/vibe</code> archive 掉、本機變成純資料夾——把累積半年的 monorepo 反模式一次還清。</li>
+    <li><strong>squad-syncup skill v1→v3 dogfood-driven rework</strong>（7/14-7/21）— 為 AI ops squad 建每日同步機制，v1 commit 彙整 → v2 per-user draft + 3-day rollup → PR #9 撤回 rework（copy-only 安裝路徑與硬編碼路徑兩個結構 bug 是親自 dogfood 才抓到）→ 改成 UserPromptSubmit hook + <code>setup.sh</code> + <code>verify.sh</code> + per-user <code>extra_trigger_phrases</code>；順手總結出「團隊 skill 交付前必須真人 dogfood」的教訓。</li>
+  </ol>
+</section>
+
+<section class="usage-chart">
+  <h2>Claude Code 用量 — 累積線圖</h2>
+  <p class="note">以天為單位，缺值（skip / 待補）沿用前一天數值。7/1 起繪。</p>
+  <svg viewBox="0 0 860 260" role="img" aria-label="7月 Claude Code usage 累積線圖">
+    <line x1="40" y1="230.0" x2="840" y2="230.0" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="32" y="234.0" font-size="10" fill="#6b7280" text-anchor="end">0%</text>
+    <line x1="40" y1="177.5" x2="840" y2="177.5" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="32" y="181.5" font-size="10" fill="#6b7280" text-anchor="end">25%</text>
+    <line x1="40" y1="125.0" x2="840" y2="125.0" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="32" y="129.0" font-size="10" fill="#6b7280" text-anchor="end">50%</text>
+    <line x1="40" y1="72.5" x2="840" y2="72.5" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="32" y="76.5" font-size="10" fill="#6b7280" text-anchor="end">75%</text>
+    <line x1="40" y1="20.0" x2="840" y2="20.0" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="32" y="24.0" font-size="10" fill="#6b7280" text-anchor="end">100%</text>
+
+    <polyline points="40.0,223.7 66.7,219.5 93.3,211.1 120.0,202.7 146.7,202.7 173.3,202.7 200.0,190.1 226.7,179.6 253.3,169.1 280.0,158.6 306.7,158.6 333.3,158.6 360.0,158.6 386.7,150.2 413.3,143.9 440.0,137.6 466.7,137.6 493.3,137.6 520.0,122.9 546.7,116.6 573.3,112.4 600.0,108.2 626.7,108.2 653.3,101.9 680.0,101.9 706.7,95.6 733.3,89.3 760.0,87.2 786.7,83.0 813.3,83.0 840.0,76.7"
+      fill="none" stroke="#2563eb" stroke-width="2" />
+
+    <circle cx="40.0" cy="223.7" r="3.5" fill="#2563eb" />
+    <circle cx="66.7" cy="219.5" r="3.5" fill="#2563eb" />
+    <circle cx="93.3" cy="211.1" r="3.5" fill="#2563eb" />
+    <circle cx="120.0" cy="202.7" r="3.5" fill="#2563eb" />
+    <circle cx="146.7" cy="202.7" r="2" fill="#cbd5e1" />
+    <circle cx="173.3" cy="202.7" r="2" fill="#cbd5e1" />
+    <circle cx="200.0" cy="190.1" r="3.5" fill="#2563eb" />
+    <circle cx="226.7" cy="179.6" r="3.5" fill="#2563eb" />
+    <circle cx="253.3" cy="169.1" r="3.5" fill="#2563eb" />
+    <circle cx="280.0" cy="158.6" r="3.5" fill="#2563eb" />
+    <circle cx="306.7" cy="158.6" r="3.5" fill="#2563eb" />
+    <circle cx="333.3" cy="158.6" r="2" fill="#cbd5e1" />
+    <circle cx="360.0" cy="158.6" r="2" fill="#cbd5e1" />
+    <circle cx="386.7" cy="150.2" r="3.5" fill="#2563eb" />
+    <circle cx="413.3" cy="143.9" r="3.5" fill="#2563eb" />
+    <circle cx="440.0" cy="137.6" r="3.5" fill="#2563eb" />
+    <circle cx="466.7" cy="137.6" r="2" fill="#cbd5e1" />
+    <circle cx="493.3" cy="137.6" r="2" fill="#cbd5e1" />
+    <circle cx="520.0" cy="122.9" r="3.5" fill="#2563eb" />
+    <circle cx="546.7" cy="116.6" r="3.5" fill="#2563eb" />
+    <circle cx="573.3" cy="112.4" r="3.5" fill="#2563eb" />
+    <circle cx="600.0" cy="108.2" r="3.5" fill="#2563eb" />
+    <circle cx="626.7" cy="108.2" r="2" fill="#cbd5e1" />
+    <circle cx="653.3" cy="101.9" r="3.5" fill="#2563eb" />
+    <circle cx="680.0" cy="101.9" r="2" fill="#cbd5e1" />
+    <circle cx="706.7" cy="95.6" r="3.5" fill="#2563eb" />
+    <circle cx="733.3" cy="89.3" r="3.5" fill="#2563eb" />
+    <circle cx="760.0" cy="87.2" r="3.5" fill="#2563eb" />
+    <circle cx="786.7" cy="83.0" r="3.5" fill="#2563eb" />
+    <circle cx="813.3" cy="83.0" r="2" fill="#cbd5e1" />
+    <circle cx="840.0" cy="76.7" r="3.5" fill="#2563eb" />
+
+    <text x="40.0" y="246" font-size="10" fill="#6b7280" text-anchor="middle">7/1</text>
+    <text x="146.7" y="246" font-size="10" fill="#6b7280" text-anchor="middle">7/5</text>
+    <text x="280.0" y="246" font-size="10" fill="#6b7280" text-anchor="middle">7/10</text>
+    <text x="413.3" y="246" font-size="10" fill="#6b7280" text-anchor="middle">7/15</text>
+    <text x="546.7" y="246" font-size="10" fill="#6b7280" text-anchor="middle">7/20</text>
+    <text x="680.0" y="246" font-size="10" fill="#6b7280" text-anchor="middle">7/25</text>
+    <text x="840.0" y="246" font-size="10" fill="#6b7280" text-anchor="middle">7/31</text>
+  </svg>
+  <div class="usage-legend">
+    <span><span class="dot" style="background:#2563eb"></span>當日實測值</span>
+    <span><span class="dot" style="background:#cbd5e1"></span>補值（沿用前一天，無 <code>/usage</code> 回報）</span>
+  </div>
+</section>
+
+<div class="tabs" role="tablist">
+  <button class="tab-btn active" data-tab="work" role="tab">工作<span class="count">(7)</span></button>
+  <button class="tab-btn" data-tab="personal" role="tab">個人<span class="count">(3)</span></button>
+</div>
+
+<div class="tab-panel active" id="panel-work">
+
+<div class="project work">
+  <h3>Qoome <span class="repo">qoome-workspace + qoome-content-factory + qoome-edge-share + qoome-iven-voice-spike + ai-editorial-hub-research</span> <span class="stat">20 commits</span></h3>
+  <p class="desc">客戶專案 — AI 醫師人格 / 編輯台系統 / 知識平台，Karen 是 Edge Frontend 全端負責人，本月主力在 persona 語音複製、AI Editorial Hub 研究、P0-2 Phase 2 收尾。</p>
+  <ul>
+    <li><strong>7/1-7/2</strong>：P0-2 Phase 2 codex-review 修 4 個 P0/P1 finding；跑 Step 1 triage 確認實際受害只有 2 row（比初估縮 10 倍）、Row 1 archive、Row 2 讀原 PDF 後改標 <code>source-placeholder</code>（原文真的只有「略」stub），寫 R3 manual recovery SOP 給 Iven；跟客戶端對齊後補公開進度頁 <code>qoome-p0-2-phase2-progress.html</code></li>
+    <li><strong>7/8-7/11</strong>：AI Editorial Hub 研究——ingest 10 篇 raw doc（天下 AI Hub 案例、NewsBench、Jay Rosen view-from-somewhere、AMA/ACP 共識機制等），compile 2 篇 wiki，出 public 研究頁 <code>ai-editorial-hub-research</code>（GH Pages）；7/8 晚上補 <code>#edge</code> Qoome Sovereign Edge 章節（2×2 議題主權×內容產能 matrix + L0-L5 AI 介入光譜 + 生產型/消費型 TA 分層）；7/10-7/11 加 <code>qoome-editorial-desk.html</code>（5 個 n8n workflow 技術盤點 + Group A/B user stories + AI/人比例 bar）跟主頁雙向連結</li>
+    <li><strong>7/17-7/18</strong>：<code>qoome-edge-share</code> soul-voice V0 eval 頁上線（三方 blind：baseline AI / trained AI / 真人）+ CCD profiling tab</li>
+    <li><strong>7/19</strong>：<code>qoome-content-factory</code> PR #1 multi-platform Draft Workspace 被 Iven 退件（要求改走 LangGraph 不走 n8n），觸發下一週的 spike</li>
+    <li><strong>7/26-7/27</strong>：另開 <code>qoome-iven-voice-spike</code> public repo，離線 spike 核心 <code>iven_voice_graph.py</code>（LangGraph draft→gate→conditional-redo state machine）；B1-B3.6 實驗：手工標 6 Iven Tier-A + 5 slop 負例、contrastive judge、<code>no_seed_leak</code> hard veto、n-gram 統計距離補測——誠實得到負面結果：prompt-only judgment 撞上 30-40% 隱性層天花板，拒絕 hack-tune；接 FastAPI <code>serve.py</code> sidecar + 本機 fork <code>qoome-content-factory</code>，證明 draft-gate-retry 迴圈確實跑得動（29s，gate 0.908）</li>
+  </ul>
+</div>
+
+<div class="project work">
+  <h3>MKT template refinement 案 <span class="repo">(company-internal MKT case，涉多個內部 repo，名稱不公開)</span> <span class="stat">~33 commits</span></h3>
+  <p class="desc">替 ME Support 團隊做 MKT 內容 template 改版案，從品牌 benchmark 到問卷評測到 design language 收斂的完整 workstream。</p>
+  <ul>
+    <li><strong>7/8</strong>：用 <code>use_figma</code> MCP 建 2×2 品牌風格分佈圖（tone playful↔vigilant × medium 圖形UI↔攝影），7 個帳號定位（6 個外部品牌 + 3 個內部區域帳號，navy vs red dot）+ 側欄輔助向度 + 洞察卡；核心發現：內部三區域帳號在情緒×載體上分裂成三個不同象限、缺跨區統一調性</li>
+    <li><strong>7/9-7/10</strong>：14 卡三語 swipe survey web app 上線（4 品牌 carousel + like/dislike + 結構化評分理由 + 揭曉品牌）；85 張圖 OCR 去識別品牌 wordmark；部署走 GH Pages + Actions repository_dispatch 直寄 email（避開 mailto/CSP/iframe/Artifact-sandbox 一連串死路後才收斂到這個 pattern），寫成 <code>reference_gh_pages_public_secret_pattern</code> memory</li>
+    <li><strong>7/14</strong>：14 卡 carousel 圖片完整版 + deliver 頁自動送出；偏好蒐集改連續評分 + 結構化評分理由；文案統一正式語氣</li>
+    <li><strong>7/16-7/20</strong>：8 份回覆量化+質性分析 GH-Pages 站——雙 overview card 加 quote pairing、shared identity bar、全部 layout-tagged quote 當 footnote、qual/quan 排版整合；抓一次 PII leak（footnote render 發生在去識別掃描之後）當場修，寫成 <code>feedback_pii_gate_must_be_final</code> memory；per-technique designer opinion 協作機制（Pei 逐手法評分並自動 append 到頁面）</li>
+    <li><strong>7/20</strong>：Pei 收斂的 warm minimalism design language 頁上線（Pei response × MKT 共識/分歧分層），跟主分析頁並列 <code>_site/</code> 部署</li>
+    <li><strong>7/24</strong>：另開 <code>trendlife-visual-proposal</code> repo 做新 IG mockup 提案頁（紅色權重 × 曲線裝飾方案）、複用同一套 GH Pages + Actions 收信 pattern；<code>2026-ME-support</code> repo 合併 9th 遲交的問卷回覆</li>
+  </ul>
+</div>
+
+<div class="project work">
+  <h3>AI Ops squad repo <span class="repo">(company-internal，原名不公開)</span> <span class="stat">49 commits</span></h3>
+  <p class="desc">內部 AI ops squad 共用 repo（skills / hooks / onboarding / squad-sync），Karen 是主要維運者之一，本月出 squad-syncup skill + AI environment healthcheck + Q3 briefing。</p>
+  <ul>
+    <li><strong>7/7</strong>：AIUX Q3 方向 deck 收斂拍板，AI-Assistant-Research repo 補 Q3 objectives briefing 3-slide HTML</li>
+    <li><strong>7/8</strong>：consolidate 3 個外部 skill repo（<code>agent-daily-flow</code>、<code>morning-briefing</code>、<code>team-claude-code-1hr-cache</code>）進 squad repo <code>skills/</code>（PR #7，含 <code>config.example.json</code> sanitize，Karen 個人 email/chat ID 抽出去）；補 onboarding 用 context-handoff-and-verify-before-act prompt</li>
+    <li><strong>7/14-7/21</strong>：squad-syncup skill 從 v1 到 v3 的 dogfood-driven rework：v1 commit 彙整 → v2 per-user draft + 3-day rollup（PR #9）→ 抓到兩個結構 bug（copy-only 安裝寫到脫鉤路徑、Teams 發文寫死個人路徑）撤回 → v3 改成 <code>UserPromptSubmit</code> hook + <code>setup.sh</code> + <code>verify.sh</code> + designer-prompt（PR #10/#11）+ per-user <code>extra_trigger_phrases</code>（收工說法一人一款，關鍵字 grep 只認自己的用語會漏偵測）；跨裝置 dogfood 完 Michael 幫抓兩個 regression（heredoc apostrophe parse、<code>match()</code> 對空輸出誤 PASS）→ merge</li>
+    <li><strong>7/22-7/29</strong>：AI environment healthcheck 工具從零建到跑完 8 場訪談：兩檔可攜設計（<code>healthcheck.command</code> 給受訪者跑、<code>submit-report.command</code> 給 squad 收回跑，繞過 Gatekeeper / AirDrop / TCC 三層 macOS 權限雷，改 <code>bash &lt;file&gt;</code> workaround）；Karen dogfood 抓修 4 個真 bug；跟 Peter/Joyce/Molly/Mei/Michael/Shuhan/Amiga/Ivory 等 8 人做訪談+回收，做 3 層分類（Kaleida-specific / UXD-common / UXR）交叉分析報告；順手修一個 <code>find</code> 未帶 <code>-L</code> 導致 symlink MEMORY.md false-negative 的 bug；GPDH secret 到期 401 root-cause 修 <code>auth.ts</code> 只認 <code>AADSTS7000222</code> 沒認 <code>7000215</code> 的問題</li>
+    <li><strong>7/30-7/31</strong>：Q3 Design Engineering briefing deck 3 頁 HTML（給上級提資源）；後續 squad-syncup 每日 status append 循環穩定運行</li>
+  </ul>
+</div>
+
+<div class="project work">
+  <h3>creative-content-generator <span class="repo">karen-shen_tmemu/creative-content-generator</span> <span class="stat">18 commits</span></h3>
+  <p class="desc">上個月開的 evaluation-driven AI 創意內容 POC 與個人聲音複製方法論 R&amp;D 主場；本月完成 Tom voice 案結案 + TM 內部分享簡報。</p>
+  <ul>
+    <li><strong>7/1-7/2</strong>：<code>tom-turing-relay</code> skill（Tom 端主動運行，Karen 完全看不到排程與生成邏輯）；20 輪 blind Turing test（10 真 / 10 AI，6 類情境涵蓋抱怨/拒絕/邀請）；dogfood 過程活抓 3 個問題即時修 V4 patch（婉拒類無規則、教學型邀請範圍太廣、規則範例句被誤當格式範本捏造 Tom 沒給的具體數字→加事實不捏造 Guard 優先於所有規則）</li>
+    <li><strong>7/2-7/3</strong>：V5 patch（Tom 7/2 回饋反映的三個新現象）；Turing test 61.5% 命中率結果反推分析</li>
+    <li><strong>7/4</strong>：Karen 原文 vs 山料體改寫的 side-by-side 對照 demo（跟 <code>AI-design</code> sharing repo 呼應）</li>
+    <li><strong>7/5</strong>：<code>tom-voice-reply</code> skill 上線 + reveal 分析文件；V6 patch（rule 18/19 針對「列點限制」「對仗句避免」的 statistical tell 修法）；Vault 路徑重整到 <code>02_Projects/</code></li>
+    <li><strong>7/6-7/7</strong>：21 頁 TM 內部分享 deck（<code>content-generator-sharing.pptx</code>），從 kickoff deck 升級成 evaluation-driven slide template；PingFang TC 字型統一 707 個 run（Keynote render inconsistency root-cause）；補 speaker notes + 引用頁 + 幕頁 + slide 10 CJK font swap；補說明客戶端只跑到 rule 9/10 hit 為零的 audit 尾巴</li>
+  </ul>
+</div>
+
+<div class="project work">
+  <h3>New-hire onboarding repo <span class="repo">(company-internal，原名不公開)</span> <span class="stat">6 commits</span></h3>
+  <p class="desc">新人 AI onboarding 專屬 repo，從 hie-testing fork 出來當獨立版本，含 Day-1 arrival 互動指引與 AI env setup prompt。</p>
+  <ul>
+    <li><strong>7/8</strong>：從 <code>hie-testing</code> fork（因為 gamification 內容只存在 fork main、沒 merge 回 upstream）clone + push 全 history 到新 repo；retarget 全部路徑引用；補 <code>docs/ai-env-setup.md</code> + <code>onboard-prompts/day1-ai-env-setup.md</code>；Karen 要求跳過 PR 直接 push main 明天親自驗證</li>
+    <li><strong>7/9-7/10</strong>：Day-1 arrival 互動 HTML 上線（MS login → intro email → Phase A/B env setup → git-journey quest → GitHub-for-Designers 影片連結 → 1-1 notebook localStorage）；Karen 多輪 review 收斂（Homebrew 順序、Claude Code 安裝選項、<code>bin/journey-start</code> 前置、org-access-check 上移加 🔒 marker）</li>
+  </ul>
+</div>
+
+<div class="project work">
+  <h3>Internal design-system repo <span class="repo">(company-internal，原名不公開)</span> <span class="stat">4 commits</span></h3>
+  <p class="desc">設計系統 repo（Karen 是 review + 治理維護），本月做 PR review + submodule sync 修復。</p>
+  <ul>
+    <li><strong>7/7-7/8</strong>：Review PR #690（follow-up）+ PR #710（機械強制優於文件約定的 pre-tool guard + 規則轉 <code>.claude/rules/</code> path-scoped + CLAUDE.md size-cap 矛盾統一）；用正式 <code>gh pr review --approve</code>（總結 + 澄清 <code>gh pr comment</code> ≠ 正式 review 的稽核落差）→ merge；補進 global <code>CLAUDE.md</code>「PR Review」段落</li>
+    <li><strong>7/31</strong>：REI-Project submodule sync 修復（PR #880-882）：復原 <code>notify-parent.yml</code>、PAT rotate、stale-clone 風險文件化</li>
+  </ul>
+</div>
+
+<div class="project work">
+  <h3>AI-design <span class="repo">JiaWen-Shen/AI-design</span> <span class="stat">8 commits</span></h3>
+  <p class="desc">給設計師的 vibe coding 教學/分享 repo，週會後成立的 sharing hub。</p>
+  <ul>
+    <li><strong>7/2</strong>：Qoome P0-2 Phase 2 recovery progress 公開頁（給客戶端跟 stakeholder 看的收尾進度）；Karen 原文 × 山料體改寫 side-by-side 對照 demo（跟 <code>creative-content-generator</code> 的 Tom voice 案呼應）</li>
+    <li><strong>7/5</strong>：<code>.nojekyll</code> 加進 <code>_site/</code> 免 Jekyll build 掛掉</li>
+    <li><strong>7/7</strong>：AI-Assistant-Research repo Q3 team-snapshot 延伸 6/18→7/7，Karen 139 commits（沒踩到 6/3 collision）</li>
+    <li><strong>7/21</strong>：Digital Neural Hub Architecture 簡報加入；git-sync mechanization 分析 archive；從 vibe container 拆解出的散檔 import 進 sharing 分類</li>
+    <li><strong>7/26</strong>：雙語 Claude Code interface 指南（給設計師 onboarding 用）</li>
+  </ul>
+</div>
+
+</div><!-- /panel-work -->
+
+<div class="tab-panel" id="panel-personal">
+
+<div class="project personal">
+  <h3>~/dotclaude <span class="repo">JiaWen-Shen/dotclaude（private）</span> <span class="stat">94 commits</span></h3>
+  <p class="desc">Claude Code 全域設定（CLAUDE.md / skills / hooks / memory）source-of-truth git repo，跨裝置同步機制；本月 commit 量最大，量測+機械化各種 workflow。</p>
+  <ul>
+    <li><strong>7/2-7/5</strong>：Sonnet 5 + 1M context unlock（C4E gateway env-var 修、<code>[1m]</code> case correction）；home-dir memory 檔 9 個合併進 vibe memory（拆掉家目錄 vs project memory 命名空間漂移的雙套 index 陷阱）；MEMORY.md 專案 status 大整理</li>
+    <li><strong>7/5</strong>：vibe-coding-design KB 建置——ingest 23 篇 raw doc、compile 6 篇 wiki，出一頁式 artifact（5 階段跨切面 spine）</li>
+    <li><strong>7/14-7/16</strong>：收工流程改版——加「今日會議盤點」步驟（重跑 briefing-orchestrator 抓已結束會議、問用戶補重點、只進 daily-summary 不進 worklog）；後續 step 順延；MEMORY.md lint 規則過期 step 編號修正；MEMORY.md 從 164 行壓到 125 行</li>
+    <li><strong>7/21</strong>：vibe cleanup 收尾——<code>daily-summaries/</code> + <code>CLAUDE.md</code> 從 vibe 搬到 <code>dotclaude/vibe-house-keeping/</code>、symlink 回原位；vibe folder-index guide 文件化</li>
+    <li><strong>7/22-7/27</strong>：git-sync 機械化——<code>check-sync.sh</code> 加雙帳號感知、修 10 個 repo 的裸 HTTPS remote；SessionStart hook 自動 ff-only pull 落後+乾淨+registered repo；<code>ig-profile-prototype</code> / <code>qoome-iven-voice-plan</code> / <code>qoome-iven-voice-spike</code> 登記進 ledger</li>
+    <li><strong>7/28</strong>：C4E vs RDsec authentication root-cause 研究（證實 C4E 是真的 Claude Enterprise OAuth 不是 API-key gateway），修過期的 <code>reference_claude_code_prompt_cache</code> memory</li>
+    <li><strong>7/29-7/31</strong>：MSGraph 401 root-cause fix（<code>auth.ts</code> catch block 只認 <code>AADSTS7000222</code>、吞掉 <code>7000215</code>；GPDH secret rotate 57 天缺口）；default model 改 <code>opusplan</code>；daily summary 定案版 + MEMORY.md pointer 對齊各專案 status</li>
+  </ul>
+</div>
+
+<div class="project personal">
+  <h3>vibe monorepo 拆解 + 47 repo 大盤點 <span class="repo">karen-shen_tmemu/vibe → archived</span> <span class="stat">multi-repo (07-21)</span></h3>
+  <p class="desc">積了半年的 monorepo 反模式一次還清——把 <code>~/Jottacloud/vibe/</code> 從「自己是一個 git repo」還原成純資料夾容器。</p>
+  <ul>
+    <li><strong>7/11</strong>：22-warning 大清整（13 個 gitignore 修正、Jottacloud conflict cleanup、qoome 散檔 ingest）</li>
+    <li><strong>7/21</strong>：用互動 Artifact 帶自己走完兩帳號 47 個 repo 的 keep/archive 決策；archive 14 個；把散在 vibe 根目錄的內容分流到 <code>AI-design/archive/</code>（AI-assistant-research）、<code>dotclaude/vibe-house-keeping/</code>（daily-summaries + CLAUDE.md，symlink 回原位）、新開的個人 <code>JiaWen-Shen/qoome</code> repo（qoome 散檔）、global settings；最終讓 <code>karen-shen_tmemu/vibe</code> archive、本機 <code>~/Jottacloud/vibe/</code> 剩單純資料夾</li>
+    <li>寫成 <code>vibe/CLAUDE.md</code>「這裡不是 git repo」條款：規則 1「不要在 vibe/ 根目錄 <code>git init</code>」；規則 2「新專案 = 新資料夾 + 自己的 git repo」；子資料夾 → repo 對照表 24 條，2026-07-21 校對版</li>
+  </ul>
+</div>
+
+<div class="project personal">
+  <h3>worklog <span class="repo">JiaWen-Shen/worklog</span> <span class="stat">1 commit</span></h3>
+  <p class="desc">這個 portfolio 網站本身。</p>
+  <ul>
+    <li><strong>7/1</strong>：2026-06 補檔（13 專案、184 commits、Usage 累積線圖 inline SVG、公開前 sanitize）</li>
+  </ul>
+</div>
+
+<h4 class="archive-divider">本月無進度</h4>
+
+<div class="project archive">
+  <h3>fortune-stick-web (Holylot) <span class="repo">JiaWen-Shen/fortune-stick-web</span> <span class="stat">0 commits</span></h3>
+  <p class="desc">線上 AI 籤詩深度解讀網站（<a href="https://holylot.app">holylot.app</a>）— 個人副業。</p>
+  <ul>
+    <li>本月仍擱置，WIP 表持續標 🅿️。5 月啟動的視覺改版 Phase 1 Batch 2 未動</li>
+  </ul>
+</div>
+
+<div class="project archive">
+  <h3>insta-eval-poc <span class="repo">JiaWen-Shen/insta-eval-poc</span> <span class="stat">0 commits</span></h3>
+  <p class="desc">三語（中/英/日）IG 內容 blind A/B 評測頁，6 月從 <code>creative-content-generator</code> 分拆出的獨立公開 repo。</p>
+  <ul>
+    <li>本月無新 evaluation session，pattern 已被 <code>2026-ME-support</code> swipe survey 案取代並演化</li>
+  </ul>
+</div>
+
+</div><!-- /panel-personal -->
+
+<details class="methodology" id="token-note">
+  <summary>統計方法 / 名稱處理說明</summary>
+  <p><strong>* Token / 成本</strong>：本月 daily summary 只留 commit hash 與敘述文字，沒有逐 repo token/cost 快照（跟 5 月頁不同），故本月不列數字，避免瞎猜。</p>
+  <p>Commit 數為 <code>git log --no-merges --author=Karen|karen|JiaWen|jiawen</code> 在 2026-07-01~07-31 區間過濾後的實際計數；跨 repo cluster（Qoome / MKT template refinement / AI Ops squad）以合計呈現。純 Iven 或其他協作者的 commit 不計入 Karen 統計。</p>
+  <p>幾個公司內部 repo 因涉及未公開內部 codename / 客戶名 / 同事姓名，已在本頁做以下處理：repo 真實名稱以「company-internal，原名不公開」或通用代稱（<code>MKT template refinement</code> 案、<code>AI Ops squad repo</code>、<code>Internal design-system repo</code>、<code>New-hire onboarding repo</code>）取代；文中提及的同事一律改稱「同事」/「客戶端工程師」/「squad 成員」等泛稱或已公開的協作 handle。Qoome 為外部客戶專案，名稱維持不變（同 6 月處理原則）。</p>
+</details>
+
+<footer>
+  Generated 2026-08-03 · <a href="https://github.com/JiaWen-Shen/worklog">JiaWen-Shen/worklog</a>
+</footer>
+
+</div>
+<script>
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.tab-panel');
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      tabs.forEach(b => b.classList.toggle('active', b === btn));
+      panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + target));
+      history.replaceState(null, '', '#' + target);
+    });
+  });
+  const hash = location.hash.replace('#', '');
+  if (hash === 'work' || hash === 'personal') {
+    document.querySelector(`.tab-btn[data-tab="${hash}"]`).click();
+  }
+</script>
+</body>
+</html>
