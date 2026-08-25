@@ -47,7 +47,12 @@ This repo is **PUBLIC**. Before every commit that adds/updates a month:
 - Personal repos on `JiaWen-Shen` / `karen-shen_tmemu` → fine to name directly.
 - Concrete internal metrics (headcount, revenue, deal size) → drop or bucket.
 
-Reference commit for sanitize pass pattern: `9c6c8da` ("sanitize for public + backfill 2026-05 thru 5/31"). Karen's feedback memory: `[[feedback_worklog_sanitize]]`.
+Reference commit for sanitize pass pattern: `9c6c8da` ("sanitize for public + backfill 2026-05 thru 5/31").
+
+Before every push, grep the changed HTML for leaks and redact:
+- Must redact: `trendmicro` company email, `trendlife-general/*` paths (→ `team/<generic-name>`), product codenames (`TrendLife`/`Kaleidoscope`/`Constellation`/`AI Butler`/`Bloom`/`hie-rei` → generic description), coworker names (real or persona → `designer A`/`teammate`), internal product detail.
+- OK to keep: personal repo/project names (`JiaWen-Shen/*`, `karen-shen_tmemu/*` EMU, `fortune-stick-web`, `Holylot`, `line-obsidian-bot`), personal email, work-volume numbers (commits/tokens/USD), skill names.
+- Check: `grep -E "(trendmicro|trendlife-general|TrendLife|Kaleidoscope|Constellation|AI Butler|Bloom|hie-rei)" *.html` before commit.
 
 ## Data sources (out-of-repo)
 
