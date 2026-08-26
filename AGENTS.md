@@ -1,8 +1,6 @@
-<!-- Auto-generated from CLAUDE.md by scripts/claude-to-agents.mjs on 2026-08-25. -->
-<!-- Hook-triggered sections removed (no Codex equivalent) -- see below if any were stripped. Review before relying on it. -->
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides shared guidance to coding agents working in this repository.
 
 ## Repo purpose
 
