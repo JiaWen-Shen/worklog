@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>Worklog · 2026 年 8 月</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --fg: #1a1a1a;
+    --muted: #6b7280;
+    --accent-work: #2563eb;
+    --accent-personal: #059669;
+    --accent-archive: #9ca3af;
+    --border: #e5e7eb;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.7;
+    margin: 0;
+    padding: 40px 24px 80px;
+  }
+  .container { max-width: 880px; margin: 0 auto; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 40px; }
+  h1 { font-size: 32px; margin: 0 0 8px; font-weight: 700; letter-spacing: -0.02em; }
+  .subtitle { color: var(--muted); font-size: 14px; }
+  nav.month-nav { margin-top: 12px; font-size: 14px; }
+  nav.month-nav a { color: var(--muted); text-decoration: none; margin-right: 12px; }
+  nav.month-nav a:hover { color: var(--fg); }
+  nav.month-nav .current { color: var(--fg); font-weight: 600; }
+
+  .highlights {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 32px;
+  }
+  .highlights h2 { font-size: 16px; margin: 0 0 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+  .highlights ol { margin: 0; padding-left: 20px; }
+  .highlights li { margin-bottom: 6px; }
+
+  .usage-note {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 40px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .usage-note h2 { font-size: 16px; margin: 0 0 8px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+  .usage-note p { margin: 6px 0; }
+  .usage-note code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    background: #f3f4f6;
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: inherit;
+    margin-bottom: -1px;
+  }
+  .tab-btn:hover { color: var(--fg); }
+  .tab-btn.active { color: var(--fg); }
+  .tab-btn[data-tab="personal"].active { border-bottom-color: var(--accent-personal); }
+  .tab-btn[data-tab="work"].active { border-bottom-color: var(--accent-work); }
+  .tab-btn .count {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: normal;
+    margin-left: 4px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .project {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+  .project.work { border-left-color: var(--accent-work); }
+  .project.personal { border-left-color: var(--accent-personal); }
+  .project.archive { border-left-color: var(--accent-archive); opacity: 0.85; }
+  h4.archive-divider {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-archive);
+    border-top: 1px dashed var(--border);
+    padding-top: 20px;
+    margin: 28px 0 16px;
+    font-weight: 600;
+  }
+  h4.archive-divider::before { content: "▤ "; }
+  .project h3 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .project .repo {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: normal;
+  }
+  .project .desc {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 16px;
+    font-style: italic;
+  }
+  .project ul { margin: 0; padding-left: 20px; }
+  .project ul li { margin-bottom: 8px; }
+  .project ul ul { margin-top: 6px; padding-left: 18px; }
+  .project ul ul li { margin-bottom: 2px; font-size: 14px; color: #374151; }
+  .stat {
+    display: inline-block;
+    font-size: 12px;
+    background: #f3f4f6;
+    color: var(--muted);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: normal;
+  }
+  .methodology {
+    margin-top: 40px;
+    padding: 16px 20px;
+    background: #fafaf7;
+    border: 1px dashed var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .methodology summary { cursor: pointer; font-weight: 600; color: var(--fg); }
+  .methodology p, .methodology ul { margin: 8px 0; }
+  .methodology code { font-size: 12px; }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.9em;
+    background: #f3f4f6;
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  footer { margin-top: 60px; text-align: center; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>2026 年 8 月工作摘要</h1>
+  <div class="subtitle">Karen Shen · 共 12 個專案 · ~355 commits (no-merge, Karen author) · token/成本本月未計 <sup><a href="#token-note" style="color:var(--muted)">*</a></sup></div>
+  <nav class="month-nav">
+    <a href="index.html">← 月份索引</a>
+    <a href="2026-07.html">← 2026-07</a>
+    <span class="current">2026-08</span>
+  </nav>
+</header>
+
+<section class="highlights">
+  <h2>本月重點</h2>
+  <ol>
+    <li><strong>公司 Claude/AI 存取管理 plugin 全月做成單一入口工具</strong>（8/9-8/28）— 從 <code>/manage</code> 單一 AskUserQuestion 入口，一路推到 rone-token-only credential flow、雙套終端 launcher（bash + PowerShell）、reset-env 清理精靈、RDSEC_API_KEY 架構修正、`install.sh` shim 繞開 marketplace 陳舊 clone 問題、9 套 regression 全綠；plugin 版本 0.3→0.13，merge 20+ PR，月底 rename 收尾。跨月最大單一 workstream。</li>
+    <li><strong>Qoome 客戶語音複製從 spike 到 production shipped</strong>（8/1-8/26）— 8/1 v2 盲測 ship → 8/6 收工計畫 6 決策/3 軌/5 層記憶/8 批 checklist → 8/7 批次執行 <code>iven-voice-generator</code> skill + training data + embedding gate baseline（誠實得出 prompt-only 隱性層天花板 AUROC 0.55、拒絕硬 tune）→ 8/8 read-only 探勘客戶編輯台 + gateway + Supabase 產出整合計畫 → 8/12-16 前端接 iven modal / gateway 補 14 條 unit test / Playwright regression 撈到 prod deploy gap / tenant resolution 全鏈路 e2e 過關 → 8/26 客戶端 wrangler deploy 完 → Karen e2e 全綠 → Editorial Desk Phase 4 shipped。</li>
+    <li><strong>公司社群內容生成 orchestrator + Codex 相容路徑落地</strong>（8/3-8/26）— <code>social-media-gen</code> orchestrator skill 從 v0.1 skeleton 一路做到含三個視覺表現家族（Cover / UI mockup / Blurring-Color Temperature）+ <code>sync-upstream.py</code> + 9 版型 field guidance + Codex CLI 相容路徑（走 <code>.agents/skills</code> symlink 而非 fork），內部 team dogfood 反覆 4-5 輪迭代；抓修 vxd-skill 上游多個字型/文件/絕對路徑 bug；PR #205/#208/#215/#219/#230/#232/#235 一系列。</li>
+    <li><strong>個人網站 holylot.app 全站 525 事故排除 + 品牌大改版</strong>（8/8、8/22-24）— Fly.io 憑證過期一個月 + UptimeRobot 通知靜默兩層 bug 一次追出來，補 <code>/holylot-doctor</code> 分層診斷 skill + <code>expiry-watch</code> weekly workflow + <code>/api/health</code> KV 探測 + <code>/api/feedback</code> route 復原（2026-05-26 誤刪但沒清前端，兩個半月 404）；OpenRouter 升級到 Qwen3.5-122B-A10B + 修 reasoning 洩漏 middleware；8/22-24 聖籤解全站品牌改版（logo/色彩/字體 + hybrid v2 排版 Phase 1-3）。</li>
+    <li><strong>Threads 內容營運聲音校準完成並首發</strong>（8/9）— 觀音靈籤第 1 籤 baseline + 4 divergent 盲測、關鍵發現 hook 是 ship/no-ship 主變因（字數 190/292/500 都可 ship）、rubric 錨點 + 5 版原文附錄 codify、<code>holylot-threads-writer</code> skill dev（兩階段 CLI）+ dogfood 過關帝籤、圖卡 <code>opengraph-image.tsx</code> 上線、Vault <code>thread-posts/</code> 資料夾 + 首發素材 v1.1 ship（v1 因語域太重 no-ship 後補「Threads 語域豁免」章節）。</li>
+    <li><strong>CC × Codex CLI 相容計畫定案並轉正</strong>（8/24-26）— 拒絕 ToS 違規的 OmniRoute 方案、改走官方 Codex <code>personal</code> profile；建 <code>AGENTS.md</code> 相容層（symlink + 批次轉換腳本 <code>claude-to-agents.mjs</code>），22 個專案 repo 產出 AGENTS.md，20 個乾淨 push；subagent 查證 Claude Code 官方支援 <code>@AGENTS.md</code> → 方向反轉，AGENTS.md 為 source of truth，canary（AI-design repo）在 CC + Codex 兩邊都真的生效；建 launchd 每日 07:45 自動同步（gate：HEAD/CLAUDE.md 一致才處理，個人 repo 自動 commit+push，org repo 只寫本機）。</li>
+    <li><strong>Open Design 本機 CLI 打通 + 月底用量成本 ledger 建置</strong>（8/13、8/31）— 8/13 建立 source-checkout local CLI workflow（<code>pnpm tools-dev run</code> 管 daemon + Web UI + 動態 port、RDsec token + Claude Code CLI endpoint 驗證通過），跳過 Cloud onboarding；8/31 從 A 機 <code>~/dotclaude/projects/</code> 底下 <code>.jsonl</code> 逐行解析加總 <code>usage</code>，Claude Artifact HTML 報告 92.0M tokens / ~$37.42（3rd-party $36.77 + Anthropic-native $0.65），並落成 <code>open-design-eval</code> token ledger 三件套（<code>rates.json</code> + <code>aggregate.py</code> + <code>render.py</code>）。</li>
+  </ol>
+</section>
+
+<section class="usage-note">
+  <h2>Claude Code 用量 — 本月未成完整曲線</h2>
+  <p>8/6 <code>CLAUDE.md</code> 明文移除收工 <code>/usage</code> 步驟後，daily summary 停止採記；全月僅 8/3（10%）、8/4（14%）、8/5（14%）三個實測點，其餘 20+ 天缺值，不出圖。累積上界沿 7 月末 76% 起跳，年度成本統計改由專案級 ledger（見上方 Open Design 亮點）取代逐月 % 記錄。</p>
+</section>
+
+<div class="tabs" role="tablist">
+  <button class="tab-btn active" data-tab="work" role="tab">工作<span class="count">(6)</span></button>
+  <button class="tab-btn" data-tab="personal" role="tab">個人<span class="count">(4)</span></button>
+</div>
+
+<div class="tab-panel active" id="panel-work">
+
+<div class="project work">
+  <h3>Qoome — Editorial Desk / 客戶語音複製 <span class="repo">qoome-iven-voice-spike + qoome-workspace + qoome-gateway + qoome-content-factory(-spike) + qoome-edge-share + qoome umbrella + personal-wiki</span> <span class="stat">43+ commits</span></h3>
+  <p class="desc">外部客戶 Qoome 專案 — 客戶 Iven 的個人聲音複製從 spike 收工到 Editorial Desk Phase 4 shipped，跨 8 個 sub-repo。</p>
+  <ul>
+    <li><strong>8/1</strong>：Iven Voice spike v2 盲測 ship — 抓 YouTube @spacenw 珍珠港字幕 17K 字、抽 7 手法 exemplar、新 3 題 avoid confound、regen 6 draft；<code>qoome-edge-share</code> v2 頁上線；<code>personal-wiki</code> 開 7 PR（HANDOFF §三 3 主任務 + §七 3 開放問題全對應）；Qoome cadence 建立（12 工作日/月），Vault work-diary folder + README</li>
+    <li><strong>8/6</strong>：<code>24-Iven-Voice-Spike-Shutdown-and-Next-Steps.md</code> 收工計畫定案（6 決策 + 3 軌 + 5 層記憶 + 8 批 checklist）；Harness 架構釐清（CLAUDE.md 路徑往上疊 vs MEMORY.md cwd-slug 不繼承 vs settings.json git-root-scoped）；qoome umbrella meta-repo pattern 定案；10 個 sub-repo ownership 表 + Karen-Harness-Notes.md</li>
+    <li><strong>8/7</strong>：批次 1-5 執行 — <code>rationale_to_principles.md</code>（14 rationale→30 principle）、<code>style_pack.json</code> v0→v1（16→22 dims）、<code>aspirational_exemplar_pool_v4.json</code>（4→8）、<code>iven-voice-generator</code> skill 骨架（dev in <code>~/dotclaude/skills/</code>，dry-run 過）、<code>training_data/</code> 10 preference pair（3 支 <code>build_*.py</code> 腳本從盲測 JSON 產生）、embedding gate baseline（<code>all-MiniLM-L6-v2</code> AUROC=0.47 / <code>bge-small-zh-v1.5</code> AUROC=0.55，未過 0.75，contrastive fine-tune 資料量不夠不硬做）；spike repo 27 檔 push 給客戶端；personal-wiki PR #8</li>
+    <li><strong>8/8</strong>：Vault 重整（<code>19-AI-Editorial-Hub</code> / <code>23-Iven-Threads-Editorial-Desk-Plan</code> / <code>24-Iven-Voice-Spike-Shutdown</code> 搬進 <code>Qoome-Edge-Console/Editorial-Desk/</code> 子資料夾重編 01/02/03，01 新增第五節「選題→AI 輔助生成→人給回饋→調整→發佈準備」）；read-only 探勘 <code>qoome-content-factory</code> + <code>qoome-gateway</code> + <code>service_role</code> key 內省 Supabase schema，確認 <code>content_articles</code>/<code>topic_queue</code>/<code>personas</code>/<code>clients</code> 表 + <code>generation_config</code>/<code>review_notes</code>/<code>metadata</code> 現成欄位可重用；發現 <code>article_platform_posts</code> 前端寫完整（含硬性 authenticity gate）但 DB 從沒建過表 gateway 也沒接；產出 <code>04-Iven-Voice-Content-Factory-Integration-Plan-2026-08-08.md</code></li>
+    <li><strong>8/12</strong>：Iven Supabase Auth 帳號連結；Phase 4 Task C — <code>qoome-content-factory</code> 前端接上 iven-voice generator（<code>lib/iven.js</code>、<code>IvenVoiceGenerateModal.js</code>；<code>TopicQueuePage</code>/<code>ArticlesPage</code> 三處改動）；PR #3 開；<code>qoome-gateway</code> Iven Policy Gate 等客戶端親跑</li>
+    <li><strong>8/15</strong>：<code>qoome-gateway</code> 補 14 條 iven-voice unit test（routing 3 + validation 7 + auth 4，suite 94→108 全綠）；Playwright regression on Zeabur prod 撈到 gateway prod deploy gap（<code>No route for GET /api/v1/edge/article_platform_posts</code>）</li>
+    <li><strong>8/16</strong>：釐清 svc-admin 誤讀（R58 admin/notify tenant <code>…0000</code> ≠ Iven persona tenant <code>…0004</code>，reset 密碼對驗 Iven 沒幫助）；改用 Karen 自己 Supabase Auth 帳號測試，Dashboard invite 404 → Add user → Raw JSON 不可編輯 → SQL Editor <code>UPDATE ... SET raw_app_meta_data = ... jsonb_build_object(...)</code> merge 寫入 tenant_id；e2e 過（UI 顯示 Iven、「立即生成」正確路由到 <code>/api/v1/studio/generate/iven-voice</code>）；卡點縮小為純 CF Worker deploy gap；<code>0bbcb80</code> handoff 給客戶端（blast radius + deploy 指令 + 驗收步驟）</li>
+    <li><strong>8/26</strong>：客戶端回覆 <code>wrangler secret put ANTHROPIC_API_KEY</code> 成功 → Karen e2e 全綠（母文章生成 + Threads 多平台變體 3 個 + authenticity gate + 「標記待發布」，Supabase <code>content_articles</code> + <code>article_platform_posts</code> 兩張表資料落地核對過）；<code>59af416</code> handoff 狀態改 ✅ Resolved；抓到 pre-staged 誤刪 landmine 修正；Editorial Desk Phase 4 shipped</li>
+  </ul>
+</div>
+
+<div class="project work">
+  <h3>公司 Claude / AI 存取管理 plugin <span class="repo">(company-internal，原名不公開；月底 rename)</span> <span class="stat">116 commits</span></h3>
+  <p class="desc">AI Ops squad repo — Karen 是主要作者，把公司 Claude/RDsec credential 管理、model switching、access gate、跨平台驗證包成單一 <code>/manage</code> 入口，20+ PR 迭代。跨月最大 workstream。</p>
+  <ul>
+    <li><strong>8/9</strong>：plugin 首版（PR #69）— <code>/manage</code> 單一入口先 AskUserQuestion 再分流 status/auth/key/DL/model/help；公司 AI Skill Marketplace audit 確認無替代工具，暫不投稿 shared marketplace</li>
+    <li><strong>8/10-8/11</strong>：完成同事 review comments — 自然語言觸發、AskUserQuestion operation gate、safe status reporting、active-mode mismatch protection、rone/rone-token/Pdhub fallback、profile-scoped <code>/v1/models</code> capability gate；加 PowerShell regression + Windows PS 5.1/7 workflow，Windows CI 通過</li>
+    <li><strong>8/17</strong>：PR #90-#95 一連串（RDsec default model mappings / model access gate / v0.4.0 / matching credential overlap / v0.4.1 / legacy static RDsec model switching + v0.4.2）— 保留現有 credential 不建 <code>rdsec.json</code> 不改 symlink</li>
+    <li><strong>8/18</strong>：PR #102 rone-token-only credential flow（v0.5.0）— model catalog 改由 static RDsec credential 呼叫 approved <code>/v1/models</code>，不再依賴 <code>rone-cli</code> discovery；symlink-preserving profile copy + copy verification；in-person 協助 4 位同事</li>
+    <li><strong>8/25 單日 10 個 PR merge</strong>（#108-#117，v0.6.0 → 0.9.0）— 終端機 launcher <code>manage.sh</code>/<code>manage.ps1</code> + 共用底層腳本 + 雙語文案；挖修 12 個既有 bug（8 個原始 + advisor review 抓 4 個：restore-switch 先刪後建可能整份 settings.json 消失、rdsec-models 用字沒同步、launcher help 寫死 <code>manage.sh</code>、README Windows 呼叫方式寫反）；<code>reset-env.sh</code>/<code>.ps1</code> 清理精靈（硬性安全門檻：active 憑證來源絕不進清理選單，開發中撞到兩個真實 near-miss — subshell export 失效、Keychain 誤刪過期 rone 項目）；<code>RDSEC_API_KEY</code> 架構修正（停止清 <code>IMAGE_GEN_*</code> env 誤傷）；bash 3.2 相容 fix（macOS <code>/bin/bash</code> 空 array 展開 unbound bug）；README 310→172 行 + <code>behavior-spec.md</code></li>
+    <li><strong>8/26</strong>：PR #122 model catalog 拆獨立 endpoint（<code>modelCatalogUrl</code> vs <code>baseUrl</code> 分開）+ <code>CLAUDE_ACCESS_RDSEC_CATALOG_KEY</code> 自我修復快照；<code>/simplify</code> 4 個平行 agent cleanup 抓到 rone-token dead-end bug + PowerShell <code>Sort-Object</code> 對 hashtable 靜默失效</li>
+    <li><strong>8/27</strong>：issue #124 三項根因全解（PR #126-#131，v0.10.1 → 0.13.0）— <code>install.sh</code>/<code>install.ps1</code> 建 shim 永遠指向最新 marketplace clone 版（真正修法，取代手打帶版號路徑）、<code>--list-backups</code> 把還原邏輯搬到 shared script、SKILL.md 瘦身成薄殼、失敗路徑 explain 表補完整；過程中發現 <code>.claude.json</code> 空事故（既有問題非本次造成，從 8/26 備份還原，坦承 <code>cat</code> 曝光 API key）+ 承認流程違規（情急直 commit main）</li>
+    <li><strong>8/28</strong>：plugin rename → 更中性名稱（README polish、spec drift 修正、terminal token autoheal 硬化、Windows CI 診斷、appendix profile defaults + full nuke reinstall block）</li>
+  </ul>
+</div>
+
+<div class="project work">
+  <h3>公司社群內容生成 orchestrator <span class="repo">(company-internal，原名不公開)</span> <span class="stat">24 commits</span></h3>
+  <p class="desc">7 月 MKT template refinement 案續集 — 把 IG 貼文流程包成 <code>social-media-gen</code> 薄殼 orchestrator + sub-skill mirror + upstream sync 機制，供 MKT 團隊使用。</p>
+  <ul>
+    <li><strong>8/3</strong>：Plan v3 定案（orchestrator + sub-skill 獨立 + 5 個 upstream mirror + <code>sync-upstream.py</code> 每次自動 SHA-check-and-pull）；branch 落地含 <code>scripts/sync-upstream.py</code>（Python 3 stdlib + 內建 mini YAML parser）+ 6 source manifest + 3 個 mirror skill；首次 sync 全 6 source 成功，SHA short-circuit 二次 &lt;2s</li>
+    <li><strong>8/4</strong>：orchestrator 完整補完 + 3 輪 dogfood — Phase -0.5 preflight、Phase 0.8 editorial 對齊真實 A-E 框架、Phase 0.9 純文字卡補圖、Phase 3.5 mockup preview（ABC 三版 IG post-detail）、Phase 3.75 sub-skill checkpoint 硬性化、Dos &amp; Don'ts；<code>ensure-deps.sh</code> 補 F20（sync 清 node_modules 沒自動補裝）；上游 sub-skill PR #191 修 F5 <code>RDSEC_API_KEY</code> 空字串錯誤訊息</li>
+    <li><strong>8/5</strong>：main 對齊 origin/main（19 個舊 deliverables commit 備份到 <code>main-local-backup-20260805</code>）、rebase + force-with-lease push、review + merge PR #197 修 gallery.html 複製按鈕、發 issue #198（sub-skill 絕對路徑改 env var，為換 plugin 鋪路）；Vault 比較文件</li>
+    <li><strong>8/6-8/7</strong>：sync PR #205（env-var paths）、PR #208 修 6 個 <code>cover*-x16x9.html</code> Geist 字型寫死絕對路徑 bug + resolve conflict + merge、開 issue #214 記錄 Blurring/Color Temperature 第三家族兩處文件缺口、同事 Pei 補 PR #215 → review approve merge；sync 拉進上游 sub-skill <code>fab692c</code>（含發現 shared-fonts mirror source 缺失、GH008 LFS 補傳 87 物件）；orchestrator SKILL.md 加第三家族選單（Skill 描述 / 家族總覽表 / Phase 0 選單 / Phase 1 dispatch 範例 / <code>--family</code> flag）</li>
+    <li><strong>8/10-8/11</strong>：merge social-media-generator → main（fast-forward 60 commits + 1 gitignore conflict）、sync PR #219（UI mockup 8→9 版型 + displayNo 4.2）；多語 <code>Design_delivery</code> guidance + delivery README；Vault skill overview（完整簡介 + 資源速查 + 內建 template instruction）</li>
+    <li><strong>8/21</strong>：同仁 4 點測試回饋逐項調查（第 4 點字型 fallback 由 Pei 修好但本機 mirror 未同步；第 1-3 點兩輪 Explore agent 發現版型 demo 帶已淘汰內部 design system 六能力分類 + #6 虛構 placeholder 讀起來像真實研究）；9 個版型精確像素截圖做互動式 HTML 協作頁（品牌色板 + Geist 字型）；<code>references/ui-mockup-template-guide.md</code> 落地（Phase 0 讀 guide、Phase -1 sync 後對帳）；#5 認知落差發現交 Pei 決定；開上游 sub-skill #232 review request PR</li>
+    <li><strong>8/25</strong>：Pei 回覆 #232 → 開實作 PR #235（<code>topics</code>/<code>material</code>/<code>caution</code> 三欄位 + <code>#7</code> disabled gate），review 抓到 <code>match-template.ts</code> <code>--includeDisabled</code> edge case bug（disabled 版型分數被切掉），修 + approve + squash merge；本 repo 開 PR #36 sync 進來，<code>--admin</code> bypass 自我 approve 限制 merge</li>
+    <li><strong>8/26</strong>：Codex 相容 review（PR #50-#52）— 確認 Claude Code 與 Codex 共用同一份 skill、透過 repo 內 <code>.agents/skills -&gt; ../.claude/skills</code> symlink 發現、不維護 <code>.codex/skills</code> fork；補 Codex runtime adapter、README 使用說明、sandbox/credential/外部寫入規則；skill validator + discovery 驗證通過</li>
+  </ul>
+</div>
+
+<div class="project work">
+  <h3>公司交接 / squad-sync 流程機械化 <span class="repo">(company-internal，原名不公開)</span> <span class="stat">~35 commits（跨 AI Ops squad repo + dotclaude 子集）</span></h3>
+  <p class="desc">收工／checkpoint／squad sync 流程從人工步驟收斂成 hook + regression + 硬性 scope gate，累積跨月踩過的雷寫成規則。</p>
+  <ul>
+    <li><strong>8/6</strong>：CLAUDE.md 收工流程改版「從今以後都 skip usage」— 移除 step 8 問用戶跑 <code>/usage</code> + daily-summary <code>Usage: &lt;%&gt;</code> 要求，改成明確 ⛔ 註記</li>
+    <li><strong>8/11-8/12</strong>：<code>收工</code> 觸發 shutdown、<code>整理一下</code> 觸發 mid-day checkpoint 兩者統一 remote-first；新增 <code>handoff-flow.sh</code> + regression test；daily-summary injector 改用 dotclaude 集中路徑；TM-workspace 共通規則 + squad sync hook 明確分離公司專案與 Qoome；Qoome shutdown 規則 Vault 缺失時不建幻影 worklog</li>
+    <li><strong>8/15</strong>：Global CLAUDE.md §Session Handoff step 4.5 加「收工視本 session 今日實際新動的檔判斷，Qoome-only session 跳 squad sync（即使 syncup-inject hook inject 也不跑）」硬規則 + 寫 <code>feedback_shutdown_task_type_gate</code> memory；全域 gitignore 加 <code>.claude_review_state.json</code> + <code>.DS_Store</code></li>
+    <li><strong>8/17-8/19</strong>：ccp 架構重寫 — work（RDsec）與 personal（Claude subscription OAuth）改用 process-level env + <code>CLAUDE_CONFIG_DIR</code> 隔離；<code>cverify work</code>/<code>personal</code>/<code>--running</code>；<code>lsof</code> PID 66022 實機驗證 personal 連 Anthropic first-party IP；<code>chore(personal): default model opus4.7, effort high</code>；removed 舊 Keychain credential swap / checkpoint / global lock / <code>switch-model-profile.sh</code></li>
+    <li><strong>8/25</strong>：<code>feat(bootstrap): auto-install daily-flow launchd agents on new devices</code> + <code>feat(daily-flow): daily AGENTS.md sync from CLAUDE.md, safety-gated</code></li>
+    <li><strong>8/28</strong>：<code>docs: 補 conflicted-copy 不准先刪 + 衝突先查 diff/remote history 規則</code>（8/26 Jottacloud 同步覆寫壞內容被自動排程推上 GitHub 事故的教訓）</li>
+    <li><strong>8/31</strong>：<code>feat(omp-profile): dynamic rdsec provider from settings.json .model</code> — 三輪修法迭代（wrapper 讀 settings.json → hardcoded default → 挖到 omp <code>models.yml</code> custom provider 機制），最終 work 分支每次啟動自動生成 <code>~/.omp/profiles/work/agent/models.yml</code> 註冊 <code>rdsec</code> custom provider，<code>--api-key</code> 從 argv 拿掉改 env 讀，JWT 不再進 <code>ps aux</code></li>
+  </ul>
+</div>
+
+<div class="project work">
+  <h3>設計交付模板 tl-cd-template <span class="repo">(company-internal，原名不公開)</span> <span class="stat">4 commits</span></h3>
+  <p class="desc">內部 CD template repo review + 12 頁 demo 建置作為對照基準（拿來跟 Claude Design 生成結果比較 PowerPoint 層級品質）。</p>
+  <ul>
+    <li><strong>8/7</strong>：新增 <code>EXTERNAL-DEPENDENCIES.md</code>（Python 套件 / Google Fonts CDN / 內部色票 / Claude Design 部署 project + 平台工具 / Figma 素材 / LibreOffice/PowerPoint 驗證）、README + CLAUDE.md 各補連結、PR #1 由同事 Sparda 同日 merge</li>
+    <li><strong>8/9</strong>：build script <code>templates/deck/build_demo.py</code> v3 精簡子集 12 頁（區塊移除、文字替換、顏色/字型/幾何/環形/遮罩不動），產出 demo .pptx (9.2M) + .pdf + 12 張 PNG + BUILD-NOTES.md；icon 改用 <code>curve-examples/ai-illustrations/</code>；Vault 報告 <code>2026-08-10-tl-cd-template-skill-packaging-gap-analysis.md</code>（比較 <code>tl-cd-template</code> 與 <code>social-media-gen</code> skill 打包落差 + CC 原生能力分析：向量/遮罩/漸層類 CC + 靜態 DS repo 夠用，像素類仰賴外部平台）</li>
+  </ul>
+</div>
+
+<div class="project work">
+  <h3>Open Design 本機 CLI + 用量成本 ledger <span class="repo">(open-design source checkout + open-design-eval)</span> <span class="stat">1 commit + 未 commit 三件套</span></h3>
+  <p class="desc">Open Design 從 GUI 依賴改成 source-checkout local CLI 打通，月底建 project × tokens × deliverable ledger 取代逐月 % 記錄。</p>
+  <ul>
+    <li><strong>8/13</strong>：Open Design source checkout local CLI 工作流建立（source commit <code>b55d443b4</code>、v0.18.2、Node 24 + pnpm 10.33.2）；不再用 app 內 <code>daemon-cli.mjs</code> + 系統 Node，改用 <code>pnpm tools-dev run</code> 管理 local daemon + Web UI + 動態 port；RDsec token + Claude Code CLI endpoint 驗證（<code>claude -p --model claude-sonnet-4-5</code> → <code>OK</code>）；Vault <code>open-design-local-cli-rdsec.md</code>；daemon 設定跳過 Cloud onboarding，指定 <code>agentId=claude</code> + <code>agentModels.claude.model=claude-sonnet-4-5</code></li>
+    <li><strong>8/31 上午</strong>：從 A 機 <code>~/dotclaude/projects/</code> 底下 <code>.jsonl</code> 逐行解析加總 <code>usage</code>，Claude Artifact HTML 報告 <strong>92.0M tokens / ~$37.42</strong>（3rd-party focus subtotal $36.77 + Anthropic-native $0.65）；驗證 8 rows 全跑在 OD daemon（用 <code>queue-operation</code>/<code>attachment</code>/<code>atis-latch</code>/<code>last-prompt</code>/<code>mode</code> 這幾個 CC CLI 不會有的 event type 當 OD 專屬簽名）</li>
+    <li><strong>8/31 下午</strong>：<code>open-design-eval</code> token ledger 三件套（<code>data/rates.json</code> 3 model + Qwen SKU 別名 + cache 乘數；<code>scripts/aggregate.py</code> stdlib only；<code>scripts/render.py</code> + <code>report.sh</code> + <code>report/template.html</code>）；smoke test 通過（91 OD session / 7743 usage event，0 tasks 屬預期）；Vault <code>10-token-ledger-workflow.md</code></li>
+  </ul>
+</div>
+
+</div><!-- /panel-work -->
+
+<div class="tab-panel" id="panel-personal">
+
+<div class="project personal">
+  <h3>~/dotclaude <span class="repo">JiaWen-Shen/dotclaude（private）</span> <span class="stat">125 commits</span></h3>
+  <p class="desc">Claude Code 全域設定（CLAUDE.md / skills / hooks / memory）source-of-truth git repo；本月最大 commit 量，主軸是 CC × Codex 相容計畫 + iven-voice generator skill dev + omp/ccp 隔離架構 + AGENTS.md daily sync launchd。</p>
+  <ul>
+    <li><strong>8/6-8/8</strong>：CLAUDE.md 收工流程改版跳過 <code>/usage</code>；<code>iven-voice-generator</code> skill 骨架 dev（後移交客戶端）；harness 架構釐清（CLAUDE.md 疊路徑 vs MEMORY.md cwd-slug 不繼承 vs settings.json git-root-scoped）；Karen-Harness-Notes.md</li>
+    <li><strong>8/9</strong>：<code>holylot-threads-writer</code> skill（SKILL.md + <code>scripts/threads_writer.py</code> 兩階段 CLI）；<code>/holylot-doctor</code> skill；<code>threads-voice-v1.md</code> rubric</li>
+    <li><strong>8/11-8/15</strong>：<code>handoff-flow.sh</code> + regression test；<code>feedback_shutdown_task_type_gate</code> memory；全域 gitignore；daily-summary injector 集中路徑</li>
+    <li><strong>8/17-8/19</strong>：ccp 架構重寫（<code>CLAUDE_CONFIG_DIR</code> 隔離、<code>cverify</code>、lsof PID 實機驗證、default model <code>opus4.7</code>）；removed Keychain credential swap / global lock / switch-model-profile</li>
+    <li><strong>8/24-8/26 CC × Codex 相容</strong>：拒絕 OmniRoute（ToS 違規），改走官方 Codex <code>personal</code> profile；<code>scripts/claude-to-agents.mjs</code> 批次轉換（CLAUDE.md → AGENTS.md 砍 hook-only 段落），22 個專案 repo 產出 AGENTS.md，20 個乾淨 push；subagent 查證 CC 官方支援 <code>@AGENTS.md</code> → 方向反轉；canary（<code>AI-design</code>）在 CC + Codex 兩邊驗證都真的生效；範圍決定 7 個個人 repo「AGENTS.md 轉正」、15 個 org repo 留 Phase 1</li>
+    <li><strong>8/25</strong>：<code>feat(bootstrap): auto-install daily-flow launchd agents on new devices</code>；<code>feat(daily-flow): daily AGENTS.md sync from CLAUDE.md, safety-gated</code>（launchd 07:45 自動同步，gate：CLAUDE.md 跟 HEAD 一致才處理，個人 repo 自動 commit+push，org repo 只寫本機）</li>
+    <li><strong>8/26 事故</strong>：手動測試意外真跑 <code>--write --force</code> + 排程也真的載入，Jottacloud 同步無操作下把 <code>AI-design/CLAUDE.md</code> + <code>~/Jottacloud/.codex/config.toml</code> 換回舊內容，壞內容被 sync script 讀進去推上 GitHub（AI-design、間接波及 worklog）；已修 + push，加「CLAUDE.md 沒被外部改壞」檢查</li>
+    <li><strong>8/31</strong>：<code>omp-profile</code> dynamic rdsec provider（<code>~/.omp/profiles/work/agent/models.yml</code> 自動生成，JWT 不進 <code>ps aux</code>）</li>
+  </ul>
+</div>
+
+<div class="project personal">
+  <h3>fortune-stick-web (Holylot) <span class="repo">JiaWen-Shen/fortune-stick-web</span> <span class="stat">12 commits</span></h3>
+  <p class="desc">線上 AI 籤詩深度解讀網站（<a href="https://holylot.app">holylot.app</a>）— 個人副業；本月從 5 月起長期擱置狀態解除，Fly.io 事故 → 應用修 → 品牌大改版三段一次做完。</p>
+  <ul>
+    <li><strong>8/8 全站 525 事故排除</strong>：Fly.io origin 憑證過期一個月（<code>_fly-ownership</code> TXT record 從未設）、UptimeRobot 通知靜默兩層 bug（alert contact 未驗證 + push contact 沒獨立掛到 monitor）、UptimeRobot v2 API stale status 欄位誤導；產出 Vault <code>holylot 健康維護.md</code> + <code>/holylot-doctor</code> skill + <code>.github/workflows/expiry-watch.yml</code>（每週到期預警）+ <code>CF_KV_API_TOKEN</code> 重發</li>
+    <li><strong>8/8 應用修</strong>：<code>/api/feedback</code> route 復原（2026-05-26 誤刪但沒清前端 → FeedbackBar + DataCorrectionLink 兩個半月 404）；移除低成功率 OCR 拍照辨識；<code>/api/health</code> 加 Cloudflare KV 即時探測；OpenRouter 換至 <code>qwen/qwen3.5-122b-a10b</code>（貴 3-4 倍但品質提升）；第一版部署後 reasoning 洩漏到真實使用者（<code>/no_think</code> 只對舊 Qwen3 生效），<code>createOpenAI</code> 加 fetch middleware 注入 <code>reasoning.effort:"none"</code>，正式站連 5 次驗證乾淨</li>
+    <li><strong>8/22-8/24 品牌大改版</strong>：Phase 1 Batch 2/3（深化 03/07/11）→ Phase 2 codify hybrid v2 定案（DESIGN.md）→ Phase 3 全站套用 + 部署（品牌名 / logo / 色彩 / 字體 + 兩頁 hybrid v2 排版）</li>
+    <li><strong>8/26</strong>：<code>refactor(agents): make AGENTS.md the shared source of truth</code></li>
+  </ul>
+</div>
+
+<div class="project personal">
+  <h3>AI-design <span class="repo">JiaWen-Shen/AI-design</span> <span class="stat">9 commits</span></h3>
+  <p class="desc">給設計師的 vibe coding 教學/分享 repo；本月主要是 Demo Day 簡報準備 + AGENTS.md 相容轉正。</p>
+  <ul>
+    <li><strong>8/19</strong>：Demo Day 簡報 GH Pages 部署驗證（<code>status: built</code> + 200 OK + Repo About homepage 連結）；Vault <code>09-demo-day-sharing-2026-08-23-plan.md</code> 補「簡報產出」段；weight optimization 相關名詞 Q&amp;A 寫成 KB <code>10-glossary-weight-optimization-terms.md</code>；依用戶要求把 P8「Golden-set」相關內容拉掉（metric card / timeline / speaker notes 三處），保留「retest 未完成」誠實揭露</li>
+    <li><strong>8/25-8/26</strong>：AGENTS.md daily sync + <code>refactor(agents): make AGENTS.md the shared source of truth</code></li>
+  </ul>
+</div>
+
+<div class="project personal">
+  <h3>worklog <span class="repo">JiaWen-Shen/worklog</span> <span class="stat">9 commits</span></h3>
+  <p class="desc">這個 portfolio 網站本身。</p>
+  <ul>
+    <li><strong>8/3</strong>：2026-07 補檔（10 專案、~250 commits、Usage 累積線圖 inline SVG、公開前 sanitize）</li>
+    <li><strong>8 月中</strong>：<code>2026-08-midmonth.md</code> 暫存 draft（涵蓋 8/1-8/17）</li>
+    <li><strong>8/24-8/26</strong>：AGENTS.md 相容 + sanitize checklist 從「手動 patch AGENTS.md」改成「直接寫進 CLAUDE.md」根治</li>
+  </ul>
+</div>
+
+<h4 class="archive-divider">本月無進度</h4>
+
+<div class="project archive">
+  <h3>insta-eval-poc <span class="repo">JiaWen-Shen/insta-eval-poc</span> <span class="stat">0 commits</span></h3>
+  <p class="desc">三語（中/英/日）IG 內容 blind A/B 評測頁，6 月從 <code>creative-content-generator</code> 分拆出的獨立公開 repo。</p>
+  <ul>
+    <li>本月無新 evaluation session，pattern 已被前月 swipe survey 案演化取代</li>
+  </ul>
+</div>
+
+<div class="project archive">
+  <h3>line-obsidian-bot <span class="repo">JiaWen-Shen/line-obsidian-bot</span> <span class="stat">3 commits（僅 AGENTS.md auto-sync / 維運）</span></h3>
+  <p class="desc">LINE → Obsidian Vault 轉貼機器人 — 個人副業。</p>
+  <ul>
+    <li>本月無功能推進，僅隨 AGENTS.md daily sync 產生的維運 commit</li>
+  </ul>
+</div>
+
+</div><!-- /panel-personal -->
+
+<details class="methodology" id="token-note">
+  <summary>統計方法 / 名稱處理說明</summary>
+  <p><strong>* Token / 成本</strong>：本月 daily summary 8/6 起明文停止採記 <code>/usage</code>（僅 8/3-8/5 三個實測點），故本月不列月度 token/USD 數字。年度成本改由專案級 ledger 追蹤，8/31 首個 ledger 針對 Open Design 產出 92.0M tokens / ~$37.42（3rd-party focus subtotal $36.77 + Anthropic-native $0.65），未來以此樣式逐專案累積。</p>
+  <p>Commit 數為 <code>git log --no-merges --author=Karen|karen|JiaWen|jiawen</code> 在 2026-08-01~08-31 區間過濾後的實際計數；跨 repo cluster（Qoome / 公司 AI 管理 plugin / squad-sync / social-media-gen）以合計呈現。純協作者的 commit 不計入 Karen 統計。</p>
+  <p>幾個公司內部 repo 因涉及未公開內部 codename / 客戶名 / 同事姓名，已在本頁做以下處理：repo 真實名稱以「company-internal，原名不公開」或通用代稱（<code>公司 Claude/AI 存取管理 plugin</code>、<code>公司社群內容生成 orchestrator</code>、<code>公司交接 / squad-sync 流程</code>、<code>設計交付模板 tl-cd-template</code>）取代；文中提及的同事以「同事」/「客戶端工程師」/「squad 成員」或已公開的 handle（Iven、Pei、Sparda 等公開協作對象）呈現。Qoome 為外部客戶專案，名稱維持不變（同 6/7 月處理原則）。內部 design system 名稱以「內部 design system」通稱。</p>
+</details>
+
+<footer>
+  Generated 2026-09-01 · <a href="https://github.com/JiaWen-Shen/worklog">JiaWen-Shen/worklog</a>
+</footer>
+
+</div>
+<script>
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.tab-panel');
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      tabs.forEach(b => b.classList.toggle('active', b === btn));
+      panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + target));
+      history.replaceState(null, '', '#' + target);
+    });
+  });
+  const hash = location.hash.replace('#', '');
+  if (hash === 'work' || hash === 'personal') {
+    document.querySelector(`.tab-btn[data-tab="${hash}"]`).click();
+  }
+</script>
+</body>
+</html>
