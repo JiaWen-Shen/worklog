@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>Worklog · 2026 年 9 月</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --fg: #1a1a1a;
+    --muted: #6b7280;
+    --accent-work: #2563eb;
+    --accent-personal: #059669;
+    --accent-archive: #9ca3af;
+    --border: #e5e7eb;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.7;
+    margin: 0;
+    padding: 40px 24px 80px;
+  }
+  .container { max-width: 880px; margin: 0 auto; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 40px; }
+  h1 { font-size: 32px; margin: 0 0 8px; font-weight: 700; letter-spacing: -0.02em; }
+  .subtitle { color: var(--muted); font-size: 14px; }
+  nav.month-nav { margin-top: 12px; font-size: 14px; }
+  nav.month-nav a { color: var(--muted); text-decoration: none; margin-right: 12px; }
+  nav.month-nav a:hover { color: var(--fg); }
+  nav.month-nav .current { color: var(--fg); font-weight: 600; }
+
+  .highlights {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 32px;
+  }
+  .highlights h2 { font-size: 16px; margin: 0 0 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+  .highlights ol { margin: 0; padding-left: 20px; }
+  .highlights li { margin-bottom: 6px; }
+
+  .usage-note {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 40px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .usage-note h2 { font-size: 16px; margin: 0 0 8px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+  .usage-note p { margin: 6px 0; }
+  .usage-note code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    background: #f3f4f6;
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: inherit;
+    margin-bottom: -1px;
+  }
+  .tab-btn:hover { color: var(--fg); }
+  .tab-btn.active { color: var(--fg); }
+  .tab-btn[data-tab="personal"].active { border-bottom-color: var(--accent-personal); }
+  .tab-btn[data-tab="work"].active { border-bottom-color: var(--accent-work); }
+  .tab-btn .count {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: normal;
+    margin-left: 4px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .project {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+  .project.work { border-left-color: var(--accent-work); }
+  .project.personal { border-left-color: var(--accent-personal); }
+  .project.archive { border-left-color: var(--accent-archive); opacity: 0.85; }
+  h4.archive-divider {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-archive);
+    border-top: 1px dashed var(--border);
+    padding-top: 20px;
+    margin: 28px 0 16px;
+    font-weight: 600;
+  }
+  h4.archive-divider::before { content: "▤ "; }
+  .project h3 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .project .repo {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: normal;
+  }
+  .project .desc {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 16px;
+    font-style: italic;
+  }
+  .project ul { margin: 0; padding-left: 20px; }
+  .project ul li { margin-bottom: 8px; }
+  .project ul ul { margin-top: 6px; padding-left: 18px; }
+  .project ul ul li { margin-bottom: 2px; font-size: 14px; color: #374151; }
+  .stat {
+    display: inline-block;
+    font-size: 12px;
+    background: #f3f4f6;
+    color: var(--muted);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: normal;
+  }
+  .methodology {
+    margin-top: 40px;
+    padding: 16px 20px;
+    background: #fafaf7;
+    border: 1px dashed var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .methodology summary { cursor: pointer; font-weight: 600; color: var(--fg); }
+  .methodology p, .methodology ul { margin: 8px 0; }
+  .methodology code { font-size: 12px; }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.9em;
+    background: #f3f4f6;
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  footer { margin-top: 60px; text-align: center; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>2026 年 9 月工作摘要</h1>
+  <div class="subtitle">Karen Shen · 共 6 個專案群組 · 898 commits (no-merge, canonical remote refs) · token/成本本月未計 <sup><a href="#token-note" style="color:var(--muted)">*</a></sup></div>
+  <nav class="month-nav">
+    <a href="index.html">← 月份索引</a>
+    <a href="2026-08.html">← 2026-08</a>
+    <span class="current">2026-09</span>
+  </nav>
+</header>
+
+<section class="highlights">
+  <h2>本月重點</h2>
+  <ol>
+    <li><strong>設計平台從選型走向可驗證的 self-host 與 deterministic pipeline</strong>（9/4-9/17）— 完成多平台選型 matrix、跨裝置同步方案與 self-host 基礎設施草案；再把 design-system package、custom scenario、HTML export、renderer 與 verifier 串成可測試流程，定位樣式飄移來自 pipeline scope 與 scenario 限制，而不是單一設計檔案。部分 infra 與 end-to-end 驗收仍待完成。</li>
+    <li><strong>品牌約束的 slide toolchain 持續收斂</strong>（9/3-9/30）— 完成 Figma frame 匯出、asset manifest、reference-only 素材規則、header/footer chrome、preserve/restyle 路徑、self-contained export 與 computed-style verification；同時建立跨 repo 的受限資產鏡像與按需載入方案。多項 PR 已通過 CI，部分仍待 reviewer 或 sign-off。</li>
+    <li><strong>Qoome persona／voice pipeline 從 signal review 推進到 style extraction</strong>（9/2-9/29）— 完成 persona profile schema、signal marker、review page、promote/reject flow、scope scope 修補與 voice generation endpoint spec；另建 byte-identical prompt fixture、style extraction workbench 與 voice rubric。公開頁只保留方法與產品線摘要，不包含 persona 資料或內部部署細節。</li>
+    <li><strong>個人 agent operating system 與公開作品集同步整理</strong>（9/1-9/30）— 完成 Claude Code／Codex 共用 guidance、hook manifest、memory 與 Git SSH-SSO verifier、profile 模式下的 per-skill symlink bootstrap；補齊環境分享文件、AI maturity manager report、AI-design work review，並完成 8 月 worklog 的公開頁與 sanitize。</li>
+    <li><strong>公司 repo reliability 從單點修補轉為流程化</strong>（9/1-9/24）— 持續改善 agent harness、repo sync、review gate 與 credential setup，並修正多個 repo 的 branch、exec-bit、conflicted-copy 與 SSH access 問題。這些內容以工程 enablement 摘要呈現，不公開公司架構或內部識別資訊。</li>
+    <li><strong>Holylot 完成品牌資產更新</strong>（9/27）— 定案印章風格 logo，將字形重描為單線向量，集中產生 brand icon、favicon 與 Apple icon；完成 CI、部署與正式網站圖示核對。</li>
+  </ol>
+</section>
+
+<section class="usage-note">
+  <h2>Claude Code 用量 — 本月未計</h2>
+  <p>9 月沒有完整且可驗證的逐 repo token／成本快照。頁面不推估月度 token、成本或累積曲線，避免把不完整的 session 資料當成統計結果。</p>
+</section>
+
+<div class="tabs" role="tablist">
+  <button class="tab-btn active" data-tab="work" role="tab">工作<span class="count">(3)</span></button>
+  <button class="tab-btn" data-tab="personal" role="tab">個人<span class="count">(3)</span></button>
+</div>
+
+<div class="tab-panel active" id="panel-work">
+
+<div class="project work">
+  <h3>設計平台與 deterministic slide pipeline <span class="repo">company-internal，repo 名不公開</span> <span class="stat">multi-repo cluster</span></h3>
+  <p class="desc">公司設計平台 POC 與簡報產製工具鏈，從平台選型、self-host 規劃推進到可驗證的輸出流程。</p>
+  <ul>
+    <li><strong>9/3-9/17</strong>：完成多平台選型 matrix，整理 finalist 的能力、限制與使用情境；補跨裝置同步方案與 retention／manifest／lock 設計。</li>
+    <li><strong>9/10-9/17</strong>：完成 self-host 基礎設施草案、design-system package、custom scenario、HTML export、renderer 與 verifier；以實際輸出定位樣式飄移的 pipeline scope 與 scenario 根因。</li>
+    <li><strong>9/3-9/30</strong>：補 brand chrome、language／export intake、preserve/restyle 路徑、self-contained export、computed-style verification、asset manifest 與 reference-only 素材規則；跨 repo 資產鏡像與按需載入方案仍在 review。</li>
+  </ul>
+</div>
+
+<div class="project work">
+  <h3>公司 repo 與 agent workflow reliability <span class="repo">company-internal，repo 名不公開</span> <span class="stat">multi-repo cluster</span></h3>
+  <p class="desc">把公司 repo 維運、agent harness、credential setup、同步與 review 經驗收斂成可重複的工程支援流程。</p>
+  <ul>
+    <li><strong>9/1-9/10</strong>：持續修正 credential setup、agent harness 與 squad workflow，並將常見失敗路徑改成可檢查的流程。</li>
+    <li><strong>9/15-9/24</strong>：處理多個 repo 的 branch、exec-bit、conflicted-copy、pull 狀態與 SSH access 問題；補 review 與同步檢查，降低跨裝置工作時的誤判。</li>
+    <li>公開版只保留工程方法與結果，不列出公司 repo、內部 endpoint、帳號識別或未公開產品細節。</li>
+  </ul>
+</div>
+
+<div class="project work">
+  <h3>品牌約束的 slide production toolchain <span class="repo">company-internal，repo 名不公開</span> <span class="stat">multi-repo cluster</span></h3>
+  <p class="desc">把品牌資產、簡報版型、匯出與檢查整合成一條可重用的 design-production workflow。</p>
+  <ul>
+    <li><strong>9/3-9/7</strong>：完成 Figma frame 遞迴匯出、SECTION-aware walker、PNG @2x、manifest 與雲端落地流程。</li>
+    <li><strong>9/15-9/30</strong>：補 supporting-assets inventory、plain fallback、header/footer chrome、occasion intake、drift gate 與 logo variant 判定；以 Playwright 驗證 computed style 與 self-contained HTML export。</li>
+    <li><strong>9/20-9/30</strong>：建立受限資產鏡像與 partial clone／sparse checkout 的按需載入方案。CI 已通過的變更仍依 reviewer 或 sign-off 狀態分開標示。</li>
+  </ul>
+</div>
+
+</div><!-- /panel-work -->
+
+<div class="tab-panel" id="panel-personal">
+
+<div class="project personal">
+  <h3>Qoome persona／voice product <span class="repo">personal project · multiple sub-repos</span> <span class="stat">multi-repo cluster</span></h3>
+  <p class="desc">個人客戶產品專案。本月主軸從 persona signal review 推進到 voice extraction 與文章生成的產品化準備。</p>
+  <ul>
+    <li><strong>9/2-9/21</strong>：完成 persona profile schema、signal marker、review page、counter、batch promote／reject 與 scope-scope 修補；整理 list、promote、reject、regenerate、count 的 endpoint spec。</li>
+    <li><strong>9/15-9/29</strong>：推進 persona-aware voice generation、article fallback 與 style extraction workbench；建立 byte-identical prompt fixture 與 voice rubric，讓後續驗證有固定基準。</li>
+    <li><strong>安全整理</strong>：移除公開頁上的 token、完整 prompt、persona 識別、scope 資料與內部部署細節；部分 real-mode dogfood、migration 與 deploy 仍待完成。</li>
+  </ul>
+</div>
+
+<div class="project personal">
+  <h3>個人 agent OS 與公開作品集 <span class="repo">JiaWen-Shen/dotclaude + karen-env-sharing + AI-design + worklog</span> <span class="stat">multi-repo cluster</span></h3>
+  <p class="desc">個人開發環境、跨 runtime guidance、公開教學與 portfolio 的同月整理。</p>
+  <ul>
+    <li><strong>9/1-9/18</strong>：完成 Claude Code／Codex 共用 guidance、hook manifest、memory 與 Git SSH-SSO verifier；修 profile 模式下 personal skills／commands 的 per-skill symlink 與 bootstrap。</li>
+    <li><strong>9/8-9/24</strong>：完成環境分享文件、repo registry 與 sync-health 修正；補 AI maturity manager report，並將 raw session data 與公開文件維持分界。</li>
+    <li><strong>9/26-9/30</strong>：完成 AI-design 的 2026 Design Engineer work review 與英文簡報，並完成 8 月 worklog 公開頁與 sanitize；本頁是 9 月整理的延續。</li>
+  </ul>
+</div>
+
+<div class="project personal">
+  <h3>fortune-stick-web (Holylot) <span class="repo">JiaWen-Shen/fortune-stick-web</span> <span class="stat">included in monthly total</span></h3>
+  <p class="desc">個人 AI 籤詩網站（<a href="https://holylot.app">holylot.app</a>）的品牌資產更新。</p>
+  <ul>
+    <li><strong>9/27</strong>：定案印章風格 logo，將小篆字形從點陣 placeholder 重描為單線向量。</li>
+    <li>新增 <code>generate-brand-icons.mjs</code>，統一產生 brand icon、favicon 與 Apple icon。</li>
+    <li>完成 CI、Fly.io deploy 與正式網站 favicon／logo 核對。</li>
+  </ul>
+</div>
+
+</div><!-- /panel-personal -->
+
+<details class="methodology" id="token-note">
+  <summary>統計方法 / 名稱處理說明</summary>
+  <p><strong>* Token / 成本</strong>：9 月沒有完整且可驗證的逐 repo token／cost snapshot，故本月不列月度 token/USD 數字，也不推估累積曲線。</p>
+  <p>本月共 898 個 unique no-merge commits（Work 686、Personal 212）。統計以兩個 GitHub account 所有 remote repo 的 canonical primary ref（優先 <code>origin/main</code>）計算，納入所有作者，採用 Asia/Taipei 的 committer time，範圍為 2026-09-01 00:00 至 2026-10-01 00:00。排除 worktree、duplicate clone 與未合併 local branch，並以 commit hash 去重；Work／Personal 依 remote owner 分類。</p>
+  <p>部分工作 repo 顯示 <code>shallow=true</code>。本次未執行 fetch 或 unshallow；九月範圍落在目前 shallow boundary 之後，因此現有 refs 可計入九月提交，但未存在的 remote branch／history 仍未知。898 仍不宣稱完整 remote history。</p>
+  <p>公司內部 repo、產品代號、同事姓名、客戶內部資料、憑證與部署細節已改為 generic description。Qoome、Holylot、個人 repo 與公開技能名稱保留；Qoome 內容只保留去識別化的產品線與方法摘要。</p>
+</details>
+
+<footer>
+  Generated 2026-10-06 · <a href="https://github.com/JiaWen-Shen/worklog">JiaWen-Shen/worklog</a>
+</footer>
+
+</div>
+<script>
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.tab-panel');
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      tabs.forEach(b => b.classList.toggle('active', b === btn));
+      panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + target));
+      history.replaceState(null, '', '#' + target);
+    });
+  });
+  const hash = location.hash.replace('#', '');
+  if (hash === 'work' || hash === 'personal') {
+    document.querySelector(`.tab-btn[data-tab="${hash}"]`).click();
+  }
+</script>
+</body>
+</html>
