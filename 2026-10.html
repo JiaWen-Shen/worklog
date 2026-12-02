@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>Worklog · 2026 年 10 月</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --fg: #1a1a1a;
+    --muted: #6b7280;
+    --accent-work: #2563eb;
+    --accent-personal: #059669;
+    --accent-archive: #9ca3af;
+    --border: #e5e7eb;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.7;
+    margin: 0;
+    padding: 40px 24px 80px;
+  }
+  .container { max-width: 880px; margin: 0 auto; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 40px; }
+  h1 { font-size: 32px; margin: 0 0 8px; font-weight: 700; letter-spacing: -0.02em; }
+  .subtitle { color: var(--muted); font-size: 14px; }
+  nav.month-nav { margin-top: 12px; font-size: 14px; }
+  nav.month-nav a { color: var(--muted); text-decoration: none; margin-right: 12px; }
+  nav.month-nav a:hover { color: var(--fg); }
+  nav.month-nav .current { color: var(--fg); font-weight: 600; }
+
+  .highlights {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 32px;
+  }
+  .highlights h2 { font-size: 16px; margin: 0 0 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+  .highlights ol { margin: 0; padding-left: 20px; }
+  .highlights li { margin-bottom: 6px; }
+
+  .usage-note {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 40px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .usage-note h2 { font-size: 16px; margin: 0 0 8px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+  .usage-note p { margin: 6px 0; }
+  .usage-note code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    background: #f3f4f6;
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: inherit;
+    margin-bottom: -1px;
+  }
+  .tab-btn:hover { color: var(--fg); }
+  .tab-btn.active { color: var(--fg); }
+  .tab-btn[data-tab="personal"].active { border-bottom-color: var(--accent-personal); }
+  .tab-btn[data-tab="work"].active { border-bottom-color: var(--accent-work); }
+  .tab-btn .count {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: normal;
+    margin-left: 4px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .project {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+  .project.work { border-left-color: var(--accent-work); }
+  .project.personal { border-left-color: var(--accent-personal); }
+  .project.archive { border-left-color: var(--accent-archive); opacity: 0.85; }
+  h4.archive-divider {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-archive);
+    border-top: 1px dashed var(--border);
+    padding-top: 20px;
+    margin: 28px 0 16px;
+    font-weight: 600;
+  }
+  h4.archive-divider::before { content: "▤ "; }
+  .project h3 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .project .repo {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: normal;
+  }
+  .project .desc {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 16px;
+    font-style: italic;
+  }
+  .project ul { margin: 0; padding-left: 20px; }
+  .project ul li { margin-bottom: 8px; }
+  .project ul ul { margin-top: 6px; padding-left: 18px; }
+  .project ul ul li { margin-bottom: 2px; font-size: 14px; color: #374151; }
+  .stat {
+    display: inline-block;
+    font-size: 12px;
+    background: #f3f4f6;
+    color: var(--muted);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: normal;
+  }
+  .methodology {
+    margin-top: 40px;
+    padding: 16px 20px;
+    background: #fafaf7;
+    border: 1px dashed var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .methodology summary { cursor: pointer; font-weight: 600; color: var(--fg); }
+  .methodology p, .methodology ul { margin: 8px 0; }
+  .methodology code { font-size: 12px; }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.9em;
+    background: #f3f4f6;
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  footer { margin-top: 60px; text-align: center; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>2026 年 10 月工作摘要</h1>
+  <div class="subtitle">Karen Shen · 7 個專案 · 本人 authored ~116 commits <sup><a href="#token-note" style="color:var(--muted)">*</a></sup> · 重點在具體貢獻而非 commit 量</div>
+  <nav class="month-nav">
+    <a href="index.html">← 月份索引</a>
+    <a href="2026-09.html">← 2026-09</a>
+    <span class="current">2026-10</span>
+  </nav>
+</header>
+
+<section class="highlights">
+  <h2>本月重點</h2>
+  <ol>
+    <li><strong>把設計產製工具鏈從「能跑」推進到「別人能接手用」</strong> — 交付簡報與文件產製 skill 的自包含圖片匯出、無 clone 也能用的交付別名、消費端只讀資產治理規則；修復上游更新造成的同步破壞，並把修法沉澱成可重複的消費端條件（釘 SHA、只讀、mirror 比對、同步後 smoke test）。</li>
+    <li><strong>設計平台底層解剖研究</strong> — 以可執行的對照實驗解剖一個設計 agent 平台，定位設計系統注入的分岔點與各層限制，釐清樣式飄移的根因在 pipeline scope 而非單一設計檔；並產出對外 Demo Day 簡報。</li>
+    <li><strong>團隊 AI 能力成熟度評核</strong> — 完成十多位成員的四維度評核報告（manager 視角 + 團隊 rollup），把中文回饋改寫成英文版並通過去識別 leak-gate、殘留中文與 HTML 平衡檢查；vault 遺失的產報腳本依既有規則重寫。</li>
+    <li><strong>資料夾遷移計畫與三層設計系統提案</strong> — 擴充跨專案的資料夾遷移計畫（token／套件／專案覆寫三層設計系統、共用層、per-project workflow），產出提案簡報並處理同仁回饋；另完成 Figma hero 版位的向量遮罩合成與寫回。</li>
+    <li><strong>Qoome 寫手／Soul 產品化</strong> — 交付 Soul 兩階段萃取提案給客戶、把方法論從客戶個人抽成可注入的 VoiceKernel、驗收 Console 搬遷、釐清訊號審核功能的範圍與缺口。</li>
+    <li><strong>Holylot 模型升級與個人 agent OS</strong> — 聖籤網站換便宜且品質打平的模型、加上重試與備援、校正籤詩典故資料；個人環境導入 Claude Code mods（自建 3 個）並精簡跨 runtime guidance。</li>
+  </ol>
+</section>
+
+<section class="usage-note">
+  <h2>本月數字說明 — 以具體貢獻為主</h2>
+  <p>本頁重點是「做了什麼」，不是 commit 數。所列 ~116 為<strong>本人 authored</strong> 的 no-merge commit；跨團隊的大型 monorepo 只描述我的角色（設計交付／review／遷移／工具化），不把全團隊的 commit 量算成個人產出。10 月無完整逐 repo token／成本快照，故不列 token/USD。詳見頁尾說明。</p>
+</section>
+
+<div class="tabs" role="tablist">
+  <button class="tab-btn active" data-tab="work" role="tab">工作<span class="count">(4)</span></button>
+  <button class="tab-btn" data-tab="personal" role="tab">個人<span class="count">(3)</span></button>
+</div>
+
+<div class="tab-panel active" id="panel-work">
+
+<div class="project work">
+  <h3>設計產製工具鏈 <span class="repo">company-internal，repo 名不公開</span> <span class="stat">設計交付・修復・治理</span></h3>
+  <p class="desc">給行銷團隊用的簡報／文件／社群素材產製工具鏈——把能力做成可交付、可被沒有原始碼權限者使用、且有資產治理的 skill。</p>
+  <ul>
+    <li><strong>簡報 skill 自包含圖片匯出</strong>：HTML 內嵌 data URI（單檔可開）、content-hash 命名與碰撞偵測、帶圖 PPTX、改圖後可重驗；交付並合併，另把這塊鏡像移植回行銷工具 repo。</li>
+    <li><strong>社群產製同步破壞修復</strong>：診斷出同事回報的三條產出線載入即炸，根因是上游把相對 import 改成 repo 根路徑而同步只複製 skill 資料夾；採 member-free 的只讀消費路徑端到端驗綠，並和上游敲定四條消費端條件（釘 commit SHA、只讀、mirror 比對、同步後 smoke test）。</li>
+    <li><strong>文件產製 skill 交付方案</strong>：逐項實證「真身留原 repo、行銷 repo 放別名」是唯一不違反 vendor 規則的做法；避開兩個會讓實作直接失敗的設計陷阱（CI 檢查落空、每次 Bash 都是新 shell 的 env 不跨呼叫），落地交付計畫並送治理簽核閘。</li>
+    <li><strong>三語使用指南上 Confluence</strong>：5 頁逐步指南（中／英／日，一頁三語 tab），處理流程圖轉文字、chat 範例轉 code 巨集、panel 內表格拆分等平台限制。</li>
+    <li><strong>跨部門資源簡報</strong>：依 reviewer 六點回饋兩輪補強（skill 原始碼連結、資產治理、leadership sign-off + PR review 路徑），修破版，合併後部署成自包含 artifact。</li>
+  </ul>
+</div>
+
+<div class="project work">
+  <h3>設計平台底層解剖研究 <span class="repo">personal work repo（內容去識別）</span> <span class="stat">research</span></h3>
+  <p class="desc">解剖一個設計 agent 平台，判斷自製設計系統能完整包進去到什麼程度、限制擋在哪一層、能不能突破。</p>
+  <ul>
+    <li>關掉 runtime 可執行 gate，定位設計系統注入的第一個分岔點（綁 DS 與否走不同的風格注入路徑），並確認平台內建風格庫只有字體／色票／排版姿態、沒有版型骨架概念。</li>
+    <li>設計「同素材、綁 DS vs 不綁 DS」的對照 trace 退出條件，並規劃逐步加大 DS 要求、以可測量指標判斷哪些視覺決策由 DS 決定、擋點在哪層。</li>
+    <li>走錯方向後依指正撤回過度腦補的推論，改以讀得到 source line 的證據重寫解剖計畫。</li>
+    <li>產出對外 Demo Day 簡報「設計 agent 怎麼運作」：封面→為何做→先前嘗試→研究方式→解剖發現→下一步，口語改書面、比喻多次迭代，verify 全過。</li>
+  </ul>
+</div>
+
+<div class="project work">
+  <h3>團隊 AI 能力成熟度評核 <span class="repo">personal work repo（內容去識別）</span> <span class="stat">assessment</span></h3>
+  <p class="desc">依四維度成熟度框架，從實際 AI coding session 評核團隊成員能力，產出 manager 視角報告與團隊 rollup。</p>
+  <ul>
+    <li>完成十多位成員的四維度評分報告與團隊 rollup；補跑樣本較少的成員時，低信心部分明確標注為待 1-on-1 核實、不用來拉高分數。</li>
+    <li>把三位成員的無分數回饋從中文改寫成英文版，通過結構驗證、去識別 leak-gate、殘留中文字與 HTML 標籤平衡檢查；原始評分記錄不動，英文另存。</li>
+    <li>vault 遺失的產報腳本依既有 leak-gate 規則重寫，另補 md→html 轉換腳本（同樣跑 leak scan），正負向測試皆過。</li>
+  </ul>
+</div>
+
+<div class="project work">
+  <h3>資料夾遷移計畫與三層設計系統提案 <span class="repo">company-internal，repo 名不公開</span> <span class="stat">設計交付・簡報</span></h3>
+  <p class="desc">跨專案的資料夾結構遷移計畫、提案簡報，以及素材版位的 Figma 合成。</p>
+  <ul>
+    <li>擴充遷移計畫：token／套件／專案覆寫三層設計系統、跨專案共用層、AI 設計稿流程、per-project workflow 須置根目錄的說明，並補「DS repo 已實建」事實。</li>
+    <li>把 7 張目錄樹表格收斂成 2 張結構摘要圖；處理簡報 media 版位放整頁圖的限制（直式圖必 overflow、改用橫式 ratio≥2.2），verify 綠後部署成自包含 artifact。</li>
+    <li>同仁回饋「共用層結構要調整」與現有「各專案預覽隔離」原則衝突，僅調查並向決策者說明三個結構選項、不擅自動手。</li>
+    <li>素材版位 Figma hero：向量遮罩寫回求得乾淨橢圓曲線（非點陣灰帶）、修行動版遮罩羽化讓照片不溢出邊緣、分層寫回。</li>
+  </ul>
+</div>
+
+</div><!-- /panel-work -->
+
+<div class="tab-panel" id="panel-personal">
+
+<div class="project personal">
+  <h3>Qoome 寫手／Soul 產品 <span class="repo">personal project · multiple sub-repos</span> <span class="stat">本人 ~12 commits · 客戶交付</span></h3>
+  <p class="desc">個人客戶產品專案。本月把「觀察與判斷模型（Soul）」與寫手產線推進到可交付、可驗證的產品化準備。</p>
+  <ul>
+    <li><strong>Soul 兩階段萃取提案</strong>：Soul＝可驗證的觀察與判斷模型；兩階段萃取（證據式候選 → 本人訪談校正）、共用素材先分流再分別落地；交付閱讀版 artifact + 正式文件給客戶拍板。</li>
+    <li><strong>方法論去客戶個人化</strong>：把 buildPrompt 從綁客戶個人抽成可注入的 VoiceKernel，worktree 隔離重驗（1112 tests + golden 全綠）後以 byte-identical 交付。</li>
+    <li><strong>Console 搬遷驗收</strong>：驗收新 Content Factory Console（風格萃取正常、訊號列表因後端未接而為空），釐清訊號審核功能的範圍——promote 端點缺、是核心缺口，並向客戶校正範圍。</li>
+    <li>寫手技能包評估表加「念出聲不卡」的量化規格。</li>
+  </ul>
+</div>
+
+<div class="project personal">
+  <h3>fortune-stick-web (Holylot) <span class="repo">JiaWen-Shen/fortune-stick-web</span> <span class="stat">本人 6 commits</span></h3>
+  <p class="desc">個人 AI 籤詩網站（<a href="https://holylot.app">holylot.app</a>）的資料校正、模型升級與可靠度強化。</p>
+  <ul>
+    <li><strong>模型升級</strong>：解讀模型換成更便宜（約 ↓70% 成本）且品質打平的新模型；git／env／線上三處同步更新、滾動部署、smoke 正常。</li>
+    <li><strong>可靠度</strong>：OpenRouter 429/5xx 自動重試 + 備援模型；Safari 擋剪貼簿時改顯示分享連結。</li>
+    <li><strong>資料校正</strong>：依使用者勘誤回報校正六十甲子籤典故（主典故三處位置對齊），只修高信心 + 使用者提供者、不臆造；修 49 處吉凶速查 CSS 洩漏。</li>
+  </ul>
+</div>
+
+<div class="project personal">
+  <h3>個人 agent OS 與公開作品集 <span class="repo">JiaWen-Shen/dotclaude + worklog</span> <span class="stat">本人 ~36 commits</span></h3>
+  <p class="desc">個人開發環境、跨 runtime guidance 與公開 portfolio 的整理。</p>
+  <ul>
+    <li><strong>Claude Code mods 導入</strong>：盤點哪些腳本可改用 mod（UI/指令疊加層），自建 3 個（session TODO band + status line、流程指令、on-demand 腳本觸發），底層腳本一律留為 source of truth 以維持 Codex parity；跨裝置 bootstrap 冪等化。</li>
+    <li>精簡跨 runtime guidance（AGENTS.md 376→165 行以降低 Codex 雜訊）、Codex 啟動前先檢查 harness symlink。</li>
+    <li>收工流程改以當天 daily-summary 為準並清查所有 repo；新增「本機工作一律檢查是否已上 git 備份」的規範。</li>
+  </ul>
+</div>
+
+</div><!-- /panel-personal -->
+
+<details class="methodology" id="token-note">
+  <summary>統計方法 / 名稱處理說明</summary>
+  <p><strong>本頁以具體貢獻為主，commit 數為輔。</strong>所列 commit 數為 2026-10 月、以 Asia/Taipei committer time、canonical primary ref（優先 <code>origin/main</code>）計算、且 <strong>author 為本人</strong>（個人與公司兩個 GitHub 身分，含 GitHub noreply）的 no-merge commit，約 116 個。</p>
+  <p><strong>口徑說明：</strong>本月參與多個跨團隊大型 monorepo，全作者計數會把整個團隊的 commit 當成個人產出而嚴重失真，因此只計本人 authored、team repo 改以角色描述——這與 2-8 月一貫的 <code>--author</code> 口徑一致。唯 9 月曾例外誤用全作者活動量（898），該月頁面已補上同口徑的 ~113。</p>
+  <p><strong>Token / 成本</strong>：10 月沒有完整且可驗證的逐 repo snapshot，故不列月度 token/USD 數字，也不推估累積曲線。</p>
+  <p>公司內部 repo、產品代號、同事姓名、客戶內部資料、憑證與部署細節已改為 generic description。個人 repo、公開技能名稱與 Holylot 保留；Qoome 內容只保留去識別化的產品線與方法摘要，客戶一律稱「客戶」。</p>
+</details>
+
+<footer>
+  Generated 2026-12-02 · <a href="https://github.com/JiaWen-Shen/worklog">JiaWen-Shen/worklog</a>
+</footer>
+
+</div>
+<script>
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.tab-panel');
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      tabs.forEach(b => b.classList.toggle('active', b === btn));
+      panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + target));
+      history.replaceState(null, '', '#' + target);
+    });
+  });
+  const hash = location.hash.replace('#', '');
+  if (hash === 'work' || hash === 'personal') {
+    document.querySelector(`.tab-btn[data-tab="${hash}"]`).click();
+  }
+</script>
+</body>
+</html>

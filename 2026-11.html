@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>Worklog · 2026 年 11 月</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --fg: #1a1a1a;
+    --muted: #6b7280;
+    --accent-work: #2563eb;
+    --accent-personal: #059669;
+    --accent-archive: #9ca3af;
+    --border: #e5e7eb;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.7;
+    margin: 0;
+    padding: 40px 24px 80px;
+  }
+  .container { max-width: 880px; margin: 0 auto; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 40px; }
+  h1 { font-size: 32px; margin: 0 0 8px; font-weight: 700; letter-spacing: -0.02em; }
+  .subtitle { color: var(--muted); font-size: 14px; }
+  nav.month-nav { margin-top: 12px; font-size: 14px; }
+  nav.month-nav a { color: var(--muted); text-decoration: none; margin-right: 12px; }
+  nav.month-nav a:hover { color: var(--fg); }
+  nav.month-nav .current { color: var(--fg); font-weight: 600; }
+
+  .highlights {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 32px;
+  }
+  .highlights h2 { font-size: 16px; margin: 0 0 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+  .highlights ol { margin: 0; padding-left: 20px; }
+  .highlights li { margin-bottom: 6px; }
+
+  .usage-note {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 40px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .usage-note h2 { font-size: 16px; margin: 0 0 8px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+  .usage-note p { margin: 6px 0; }
+  .usage-note code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    background: #f3f4f6;
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: inherit;
+    margin-bottom: -1px;
+  }
+  .tab-btn:hover { color: var(--fg); }
+  .tab-btn.active { color: var(--fg); }
+  .tab-btn[data-tab="personal"].active { border-bottom-color: var(--accent-personal); }
+  .tab-btn[data-tab="work"].active { border-bottom-color: var(--accent-work); }
+  .tab-btn .count {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: normal;
+    margin-left: 4px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .project {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+  .project.work { border-left-color: var(--accent-work); }
+  .project.personal { border-left-color: var(--accent-personal); }
+  .project.archive { border-left-color: var(--accent-archive); opacity: 0.85; }
+  h4.archive-divider {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-archive);
+    border-top: 1px dashed var(--border);
+    padding-top: 20px;
+    margin: 28px 0 16px;
+    font-weight: 600;
+  }
+  h4.archive-divider::before { content: "▤ "; }
+  .project h3 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .project .repo {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: normal;
+  }
+  .project .desc {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 16px;
+    font-style: italic;
+  }
+  .project ul { margin: 0; padding-left: 20px; }
+  .project ul li { margin-bottom: 8px; }
+  .project ul ul { margin-top: 6px; padding-left: 18px; }
+  .project ul ul li { margin-bottom: 2px; font-size: 14px; color: #374151; }
+  .stat {
+    display: inline-block;
+    font-size: 12px;
+    background: #f3f4f6;
+    color: var(--muted);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: normal;
+  }
+  .methodology {
+    margin-top: 40px;
+    padding: 16px 20px;
+    background: #fafaf7;
+    border: 1px dashed var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .methodology summary { cursor: pointer; font-weight: 600; color: var(--fg); }
+  .methodology p, .methodology ul { margin: 8px 0; }
+  .methodology code { font-size: 12px; }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.9em;
+    background: #f3f4f6;
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  footer { margin-top: 60px; text-align: center; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>2026 年 11 月工作摘要</h1>
+  <div class="subtitle">Karen Shen · 7 個專案 · 本人 authored ~159 commits <sup><a href="#token-note" style="color:var(--muted)">*</a></sup> · 重點在具體貢獻而非 commit 量</div>
+  <nav class="month-nav">
+    <a href="index.html">← 月份索引</a>
+    <a href="2026-10.html">← 2026-10</a>
+    <span class="current">2026-11</span>
+  </nav>
+</header>
+
+<section class="highlights">
+  <h2>本月重點</h2>
+  <ol>
+    <li><strong>當 Desktop 產品「缺的那位前端」，把設計稿上到產品的流程自動化</strong> — 從 repo 重整／拆分、設計稿→RD build 的接入規劃，到收端自動同步 + Teams 推播通知；並規劃 handoff-export 的半自動首版（POC 先行），定位整套工具＝補 Desktop 缺的那位把設計上版的 FED。</li>
+    <li><strong>做出一套「設計師完稿交付」skill 並持續迭代</strong> — 設計師完稿 → 帶完稿確認 → 開 PR 的流程工具；加上 sign-off attestation registry、看畫面的 preview/build/scenario 模式、以及擋漏傳 untracked 檔的 guard。多次依團隊決策與真實事故修正。</li>
+    <li><strong>設計系統分發架構改造</strong> — 從「樣式飄移診斷」推進到重新定義根因（有資料模型、沒有分發機制，人變成 transport），把元件組裝從消費端搬回產出端（自足 bundle + 逐檔 sha256），跑完 POC 驗證並落地三份 ADR。</li>
+    <li><strong>內部用詞與 style namespace 全面遷移</strong> — 會議決定後，把 48 檔散文用詞與 254 處 CSS class／token 分兩軌遷移，byte-level 驗證零洩漏，並做 org-wide 相依 repo 盤點與逐一交接。</li>
+    <li><strong>設計工作流文件與教學</strong> — 更新設計工廠的 harness 文件、依 Figma 流程圖對照實際功能指出落差、產出 UED hands-on workshop 雙語講義。</li>
+    <li><strong>Qoome 寫手像人類寫手、Holylot 社群自動化</strong> — 推進靈魂模組工廠設計、寫手產線盲測選型與產品化提案；另啟動聖籤站 Threads 社群半自動化的規劃（官方文件查證、三層指標、人工守留言區）。</li>
+  </ol>
+</section>
+
+<section class="usage-note">
+  <h2>本月數字說明 — 以具體貢獻為主</h2>
+  <p>本頁重點是「做了什麼」，不是 commit 數。所列 ~159 為<strong>本人 authored</strong> 的 no-merge commit；跨團隊的大型 monorepo（本月有上萬筆全團隊 commit）只描述我的角色——設計交付自動化、工具 skill、設計系統遷移、PR review，不把全團隊的 commit 量算成個人產出。11 月無完整逐 repo token／成本快照，故不列 token/USD。詳見頁尾說明。</p>
+</section>
+
+<div class="tabs" role="tablist">
+  <button class="tab-btn active" data-tab="work" role="tab">工作<span class="count">(4)</span></button>
+  <button class="tab-btn" data-tab="personal" role="tab">個人<span class="count">(3)</span></button>
+</div>
+
+<div class="tab-panel active" id="panel-work">
+
+<div class="project work">
+  <h3>設計稿 → 產品上版流程自動化 <span class="repo">company-internal，repo 名不公開</span> <span class="stat">設計交付自動化・規劃</span></h3>
+  <p class="desc">把「設計稿進到產品 build」這條原本靠人工搬運的流程工具化——定位成補 Desktop 產品缺的那位把設計上版的前端工程師（FED）。</p>
+  <ul>
+    <li><strong>repo 重整與拆分</strong>：完成一次正式 repo 更名（redirect／submodule auto-bump 端到端驗證）、把一個混在一起的大專案依產品線切成兩個平行專案（557 檔 rename、history 保留、逐檔對比零遺失），外部引用改向新路徑。</li>
+    <li><strong>設計稿 → RD build 接入規劃</strong>：逐一核對 39 個 Desktop view／6 個 demo 與遠端主線現況，完成 tab／flow 對 feature 映射、功能保留與衝突決策、Mac／Windows 差異與驗收流程。</li>
+    <li><strong>收端自動同步 + 通知</strong>：建立「拉來源 build → content-hash no-op gate → auto-merge」的收端 workflow，並在租戶擋掉 webhook/bot 的限制下，用「PR @mention → email → 規則 → Power Automate → Teams」的 email bridge 做出乾淨單則通知，實測通過。</li>
+    <li><strong>PM 需求同步 + handoff-export 規劃</strong>：做 PM prototype 與 live 畫面的手動比對給設計師、辨出 prototype 已領先正式 spec 的落差；以 grill-me 四輪收斂出 handoff-export 的半自動首版規劃（POC 先在本機證明可行再上機器），並把人工判斷點一律落成「可機器驗證→bot／不可→半自動」的二選一。</li>
+  </ul>
+</div>
+
+<div class="project work">
+  <h3>「設計師完稿交付」skill <span class="repo">company-internal，repo 名不公開</span> <span class="stat">工具・雙 runtime</span></h3>
+  <p class="desc">讓設計師完稿後把 mockup 一路交付到 PR 的 skill，雙 runtime（Claude Code + Codex），並依真實事故持續補強。</p>
+  <ul>
+    <li><strong>核心流程</strong>：交付路徑 + 完稿確認標記（UI／VD／wording）給下游 RD；交付即走 repo 既有規則與檢查、不自建 gate；畫面更新 PR 自動 cc 設計團隊。</li>
+    <li><strong>sign-off 重構</strong>：從 in-commit marker 改成 PR-tip attestation commit + registry + 嚴格 parser（含測試）；合併被擋時改診斷並保留 attestation 供 admin resume，不再踢 reviewer。</li>
+    <li><strong>看畫面模式</strong>：依使用者心智模型重整為 <code>preview</code>（看我這次改的畫面，含未 commit edits）與 <code>build</code>（更新 deps + 拉最新 + 起 server + 驗證）；加 scenario 選單讓團隊看同一個 URL 狀態；deps freshness 用 committed lockfile 的 SHA 判斷。</li>
+    <li><strong>事故驅動補強</strong>：設計師漏傳 untracked 新檔導致 main build 壞，加上 push 前對乾淨 worktree 跑檢查的 guard、fail loud 逐檔問設計師；全程不碰產品 build 路徑。</li>
+  </ul>
+</div>
+
+<div class="project work">
+  <h3>設計系統分發架構改造 <span class="repo">company-internal，repo 名不公開</span> <span class="stat">設計系統・ADR・POC</span></h3>
+  <p class="desc">從樣式飄移的反覆診斷，推進到重新設計設計系統如何被分發、驗證與上線。</p>
+  <ul>
+    <li><strong>根因重定義</strong>：問題不是哪個檔案錯，而是「有設計好的資料模型、沒有設計好的分發機制，所以人變成了 transport」——元件層是沒有失效協定的 cache、已發布介面沒有發布契約。</li>
+    <li><strong>架構大改</strong>：把元件 CSS 組裝從消費端搬回產出端（build 出自足 bundle：展開 import、icon 轉 data URI、vendor 字型、逐檔 sha256 的 MANIFEST），消費端只下載＋驗 hash＋整檔替換；生成內容進獨立檔 + CSS <code>@layer</code>。</li>
+    <li><strong>查 code 推翻既有結論</strong>：以 binding 資料與鏈上 ruleset 證明某個被當成大工程的修補範圍其實很小、且鏈上根本沒有強制 status check（「會擋」一直是社會性執行）。</li>
+    <li><strong>POC + ADR 落地</strong>：headless 跑完 POC（import 可用、unlayered 的覆寫行為、custom property 跨 layer），附帶發現覆寫宣告寫在規則內部無法機械分離的前置問題；三份精簡 Nygard 格式 ADR（人名換角色、各記取代哪個舊決策）合併，並完成設計系統套件的跨平台進版部署與元件 API 遷移。</li>
+  </ul>
+</div>
+
+<div class="project work">
+  <h3>設計工作流文件・教學・遷移 <span class="repo">company-internal，repo 名不公開</span> <span class="stat">文件・workshop</span></h3>
+  <p class="desc">設計工廠 workflow 的文件整備、跨團隊教學講義，以及內部用詞／命名的全面遷移。</p>
+  <ul>
+    <li><strong>用詞與 namespace 遷移</strong>：會議決定統一內部用詞後，分兩軌處理「用詞」與「識別碼」——48 檔／124 行散文用詞、254 處 CSS class + 42 個 token + 檔名 rename，byte-level 驗證、diff 整齊 1:1、零洩漏；org-wide 盤點相依 repo 並逐一分類交接。</li>
+    <li><strong>harness 文件整備</strong>：更新設計工廠的 P1 harness 文件與必讀指令（改成按任務查閱程式／測試／design direction／決策紀錄），保留雙 runtime 的提問工具並列。</li>
+    <li><strong>UED hands-on workshop 講義</strong>：依 Figma 流程圖解析連線拓撲、對照 repo 實際功能指出圖少畫的部分與用語落差；產出中英雙語單檔講義（行前提醒、環境安裝 checklist + 可直接貼給 agent 的 prompt、use case→指令 cheatsheet、QA），發佈為 artifact 並依回饋迭代。</li>
+  </ul>
+</div>
+
+</div><!-- /panel-work -->
+
+<div class="tab-panel" id="panel-personal">
+
+<div class="project personal">
+  <h3>Qoome 寫手產品 <span class="repo">personal project · multiple sub-repos</span> <span class="stat">本人 ~23 commits · 客戶交付</span></h3>
+  <p class="desc">個人客戶產品專案。本月主軸是「讓寫手像人類寫手」——靈魂模組工廠設計與寫手產線的產品化。</p>
+  <ul>
+    <li><strong>靈魂模組工廠設計 v0.1</strong>：寫工廠設計大綱與口吻段內部格式提案；查證後釐清問診與發文現況是兩個分裂來源、定義「誰取代誰」，並修正人工 gate 的優先順序；交付給客戶手審。</li>
+    <li><strong>寫手像人類寫手</strong>：R0–R4b 研究（語氣精髓、易讀與平台、數據迭代、少語料代筆）、P1 大方向與 P2 scope、提案 doc 給客戶；修正「沒有機制越寫越像」——迴圈已設計，缺的是沒跑起來／訊號太粗／缺偏好記憶。</li>
+    <li><strong>產線盲測選型</strong>：盲測口吻風格壓倒對照組選定方案；立論指紋切片機制、證據強先排序等改動合併（opt-in、預設休眠）。</li>
+    <li>chat 完成技能 bundle 換版（進行中對話也升級組合）；content-factory 長文計字共用落帳。</li>
+  </ul>
+</div>
+
+<div class="project personal">
+  <h3>Holylot — Threads 社群半自動化規劃 <span class="repo">JiaWen-Shen/fortune-stick-web</span> <span class="stat">規劃 session</span></h3>
+  <p class="desc">啟動擱置的聖籤站 Threads 社群經營計畫（純公益站、導流與衡量轉換），只規劃、不動 code。</p>
+  <ul>
+    <li><strong>四項翻案</strong>：發文走 API、留言區維持 100% 人工；擬稿每日跑、發文每週 2-3 篇由人決定（避免 479 支籤燒太快拖垮品質）；補上貼文 UTM／GA 事件／落地頁 view 事件三條缺的接線；用三層指標（即時轉換／記憶訊號／延遲回訪）取代單一北極星。</li>
+    <li><strong>架構</strong>：複用已驗證的 <code>line-obsidian-bot</code> 骨架（CF Worker + Cron + private repo 當 SSOT + 本機鏡像進 Vault），擬稿兩段式 + TG inline keyboard 審稿迴圈，按下發布才觸發 API（Cron 無任何路徑能自己發文）。</li>
+    <li><strong>官方文件查證（非推測）</strong>：Threads 兩段式發文、250 篇/24h、純文字 500 字元上限；Insights 無 saves，改用 reposts+shares 當 proxy；long-lived token 60 天 refresh。</li>
+  </ul>
+</div>
+
+<div class="project personal">
+  <h3>個人 agent OS <span class="repo">JiaWen-Shen/dotclaude</span> <span class="stat">本人 ~40 commits</span></h3>
+  <p class="desc">個人開發環境與工作流程的整理。</p>
+  <ul>
+    <li><strong>Qoome 開工流程</strong>：新增掃 Vault 日誌 + 掃全部 sub-repo（落後／PR 回應）→ 整理當日進度先核對再執行的開工流程，含客戶回應後的四類分流與 status bar 進度追蹤。</li>
+    <li><strong>「規劃 → 施工手冊」預設開發工作流</strong>：規劃 session 收斂成可單獨執行的施工手冊、執行 session 照做並回寫 status；含手冊驗收硬標準。</li>
+    <li>statusline 修復、收工時清空 session-todos、daily AGENTS.md generator 限定只跑個人 repo。</li>
+  </ul>
+</div>
+
+</div><!-- /panel-personal -->
+
+<details class="methodology" id="token-note">
+  <summary>統計方法 / 名稱處理說明</summary>
+  <p><strong>本頁以具體貢獻為主，commit 數為輔。</strong>所列 commit 數為 2026-11 月、以 Asia/Taipei committer time、canonical primary ref（優先 <code>origin/main</code>）計算、且 <strong>author 為本人</strong>（個人與公司兩個 GitHub 身分，含 GitHub noreply）的 no-merge commit，約 159 個。</p>
+  <p><strong>口徑說明：</strong>本月參與的跨團隊大型 monorepo 單月有上萬筆全團隊 commit，若用「全作者活動量」會把整個團隊的產出算成個人、嚴重失真，因此一律只計本人 authored、team repo 改以角色描述——這與 2-8 月一貫的 <code>--author</code> 口徑一致。唯 9 月曾例外誤用全作者活動量（898），該月頁面已補上同口徑的 ~113。</p>
+  <p><strong>Token / 成本</strong>：11 月沒有完整且可驗證的逐 repo snapshot，故不列月度 token/USD 數字，也不推估累積曲線。</p>
+  <p>公司內部 repo、產品代號、同事姓名、客戶內部資料、憑證、Figma／Confluence 識別碼與部署細節已改為 generic description。個人 repo、公開技能名稱與 Holylot 保留；Qoome 內容只保留去識別化的產品線與方法摘要，客戶一律稱「客戶」。</p>
+</details>
+
+<footer>
+  Generated 2026-12-02 · <a href="https://github.com/JiaWen-Shen/worklog">JiaWen-Shen/worklog</a>
+</footer>
+
+</div>
+<script>
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.tab-panel');
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      tabs.forEach(b => b.classList.toggle('active', b === btn));
+      panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + target));
+      history.replaceState(null, '', '#' + target);
+    });
+  });
+  const hash = location.hash.replace('#', '');
+  if (hash === 'work' || hash === 'personal') {
+    document.querySelector(`.tab-btn[data-tab="${hash}"]`).click();
+  }
+</script>
+</body>
+</html>
