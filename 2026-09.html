@@ -176,7 +176,7 @@
 
 <header>
   <h1>2026 年 9 月工作摘要</h1>
-  <div class="subtitle">Karen Shen · 共 6 個專案群組 · 898 commits (no-merge, canonical remote refs) · token/成本本月未計 <sup><a href="#token-note" style="color:var(--muted)">*</a></sup></div>
+  <div class="subtitle">Karen Shen · 共 6 個專案群組 · 898 commits（全作者活動量；本人 authored ~113）· token/成本本月未計 <sup><a href="#token-note" style="color:var(--muted)">*</a></sup></div>
   <nav class="month-nav">
     <a href="index.html">← 月份索引</a>
     <a href="2026-08.html">← 2026-08</a>
@@ -276,6 +276,7 @@
 
 <details class="methodology" id="token-note">
   <summary>統計方法 / 名稱處理說明</summary>
+  <p><strong>⚠️ Commit 口徑修正（2026-12-02 補）</strong>：下文的 898 是「該 repo 全作者的活動量」，是本月的例外——其餘各月（2-8 月與 10 月起）一律只計「本人 authored」，因為跨團隊大型 monorepo 的全團隊 commit 不應算成個人產出。同口徑下，9 月本人 authored 的 no-merge commit 約為 <strong>113</strong> 個。898 的原始敘述保留於下以存真；重點請看上方各專案的具體貢獻。</p>
   <p><strong>* Token / 成本</strong>：9 月沒有完整且可驗證的逐 repo token／cost snapshot，故本月不列月度 token/USD 數字，也不推估累積曲線。</p>
   <p>本月共 898 個 unique no-merge commits（Work 686、Personal 212）。統計以兩個 GitHub account 所有 remote repo 的 canonical primary ref（優先 <code>origin/main</code>）計算，納入所有作者，採用 Asia/Taipei 的 committer time，範圍為 2026-09-01 00:00 至 2026-10-01 00:00。排除 worktree、duplicate clone 與未合併 local branch，並以 commit hash 去重；Work／Personal 依 remote owner 分類。</p>
   <p>部分工作 repo 顯示 <code>shallow=true</code>。本次未執行 fetch 或 unshallow；九月範圍落在目前 shallow boundary 之後，因此現有 refs 可計入九月提交，但未存在的 remote branch／history 仍未知。898 仍不宣稱完整 remote history。</p>
