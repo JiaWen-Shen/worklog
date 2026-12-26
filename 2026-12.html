@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>Worklog · 2026 年 12 月</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --fg: #1a1a1a;
+    --muted: #6b7280;
+    --accent-work: #2563eb;
+    --accent-personal: #059669;
+    --accent-archive: #9ca3af;
+    --border: #e5e7eb;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.7;
+    margin: 0;
+    padding: 40px 24px 80px;
+  }
+  .container { max-width: 880px; margin: 0 auto; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 40px; }
+  h1 { font-size: 32px; margin: 0 0 8px; font-weight: 700; letter-spacing: -0.02em; }
+  .subtitle { color: var(--muted); font-size: 14px; }
+  nav.month-nav { margin-top: 12px; font-size: 14px; }
+  nav.month-nav a { color: var(--muted); text-decoration: none; margin-right: 12px; }
+  nav.month-nav a:hover { color: var(--fg); }
+  nav.month-nav .current { color: var(--fg); font-weight: 600; }
+
+  .highlights {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 32px;
+  }
+  .highlights h2 { font-size: 16px; margin: 0 0 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+  .highlights ol { margin: 0; padding-left: 20px; }
+  .highlights li { margin-bottom: 6px; }
+
+  .usage-note {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 40px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .usage-note h2 { font-size: 16px; margin: 0 0 8px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+  .usage-note p { margin: 6px 0; }
+  .usage-note code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    background: #f3f4f6;
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: inherit;
+    margin-bottom: -1px;
+  }
+  .tab-btn:hover { color: var(--fg); }
+  .tab-btn.active { color: var(--fg); }
+  .tab-btn[data-tab="personal"].active { border-bottom-color: var(--accent-personal); }
+  .tab-btn[data-tab="work"].active { border-bottom-color: var(--accent-work); }
+  .tab-btn .count {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: normal;
+    margin-left: 4px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .project {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+  .project.work { border-left-color: var(--accent-work); }
+  .project.personal { border-left-color: var(--accent-personal); }
+  .project.archive { border-left-color: var(--accent-archive); opacity: 0.85; }
+  h4.archive-divider {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-archive);
+    border-top: 1px dashed var(--border);
+    padding-top: 20px;
+    margin: 28px 0 16px;
+    font-weight: 600;
+  }
+  h4.archive-divider::before { content: "▤ "; }
+  .project h3 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .project .repo {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: normal;
+  }
+  .project .desc {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 16px;
+    font-style: italic;
+  }
+  .project ul { margin: 0; padding-left: 20px; }
+  .project ul li { margin-bottom: 8px; }
+  .project ul ul { margin-top: 6px; padding-left: 18px; }
+  .project ul ul li { margin-bottom: 2px; font-size: 14px; color: #374151; }
+  .stat {
+    display: inline-block;
+    font-size: 12px;
+    background: #f3f4f6;
+    color: var(--muted);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: normal;
+  }
+  .methodology {
+    margin-top: 40px;
+    padding: 16px 20px;
+    background: #fafaf7;
+    border: 1px dashed var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .methodology summary { cursor: pointer; font-weight: 600; color: var(--fg); }
+  .methodology p, .methodology ul { margin: 8px 0; }
+  .methodology code { font-size: 12px; }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.9em;
+    background: #f3f4f6;
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  footer { margin-top: 60px; text-align: center; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>2026 年 12 月工作摘要</h1>
+  <div class="subtitle">Karen Shen · 8 個專案 · 本人 authored ~179 commits <sup><a href="#token-note" style="color:var(--muted)">*</a></sup> · 重點在具體貢獻而非 commit 量</div>
+  <nav class="month-nav">
+    <a href="index.html">← 月份索引</a>
+    <a href="2026-11.html">← 2026-11</a>
+    <span class="current">2026-12</span>
+  </nav>
+</header>
+
+<section class="highlights">
+  <h2>本月重點</h2>
+  <ol>
+    <li><strong>設計系統分發從架構提案走到實際上線</strong> — 11 月定義的「自足 bundle + 逐檔 hash」架構，本月完成產出端 bundle 與 <code>MANIFEST.json</code>、消費端的下載／驗 hash／整檔替換，並分三波試跑逐波一個 PR；同步把元件庫新版本推上整條部署鏈（7 個交付區 + 5 個協作區）。</li>
+    <li><strong>樣式飄移正式結案</strong> — 一條產品線底下 16 個交付區逐一盤點：10 個落在同一版、零孤兒、lock 與實測版本一致，其餘 6 個本來就沒有該層規則。追了數月的飄移問題在可驗證的狀態下收掉。</li>
+    <li><strong>以 UED 身分把一個遠端批次功能從設計做到可上版</strong> — 查證後端 contract 與既有元件能力、釐清 i18n 與在地化交付路徑、落地錯誤碼表與文案接線、在真實環境實跑 prototype，並重構該頁的資訊架構與路由。過程中推翻自己三個錯誤斷言，逐一更正文件。</li>
+    <li><strong>設計系統的 provenance 三層防線</strong> — 把會被工具覆寫的生成目錄與手改來源分開，加上漂移測試、<code>linguist-generated</code> 標記與 CODEOWNERS，讓「手改檔被重建蓋掉」這類事故有機械防線而不是靠記憶。</li>
+    <li><strong>個人站資安盤點：抓到一個讓既有限流完全失效的破口</strong> — 流量可直連 origin 繞過 CDN，而來源 IP header 可偽造，等於限流規則根本沒被經過。修法是回源注入共享密鑰，驗證從 400 變成 403；順帶把邊緣快取設起來，TTFB 從 0.23–0.38s 降到 0.155–0.280s。</li>
+    <li><strong>客戶寫手產品轉向線上諮詢</strong> — 依上游授權把角色從「發文寫手」改成「以特定口吻做線上客服與初步諮詢」，產出口吻層與思維層草稿；並查證出客戶端本來就有三年真人諮詢語料，更正自己先前「沒有語料來源」的錯誤判斷。</li>
+  </ol>
+</section>
+
+<section class="usage-note">
+  <h2>本月數字說明 — 以具體貢獻為主</h2>
+  <p>本頁重點是「做了什麼」，不是 commit 數。所列 ~179 為<strong>本人 authored</strong> 的 no-merge commit；跨團隊 monorepo 只描述我自己的角色，不把全團隊產出算成個人。Token／成本僅有 <strong>12/20–12/26 五個工作日的本機 session 實測值</strong>（約 3.25 億 tokens、以 API 定價換算約 USD $227），12 月上半月的 session 紀錄不在本機，故<strong>不是月總量</strong>，也不計入累計。詳見頁尾說明。</p>
+</section>
+
+<div class="tabs" role="tablist">
+  <button class="tab-btn active" data-tab="work" role="tab">工作<span class="count">(4)</span></button>
+  <button class="tab-btn" data-tab="personal" role="tab">個人<span class="count">(4)</span></button>
+</div>
+
+<div class="tab-panel active" id="panel-work">
+
+<div class="project work">
+  <h3>設計系統分發自動化上線 <span class="repo">company-internal，repo 名不公開</span> <span class="stat">設計系統・部署鏈・結案</span></h3>
+  <p class="desc">把 11 月定案的分發架構真的做出來並推上部署鏈，同時把追了數月的樣式飄移在可驗證的狀態下結案。</p>
+  <ul>
+    <li><strong>產出端自足 bundle</strong>：元件 CSS 在產出端組裝成單一檔案，附逐檔 sha256 的 <code>MANIFEST.json</code>；消費端只下載、驗 hash、整檔替換，不再自己組裝。</li>
+    <li><strong>施工範圍先對齊再動手</strong>：明確劃出要做的兩段與<strong>不做</strong>的四段（缺憑證監控的自動化、桌面端交付區等），並在施工前定案五件事（生成檔名、試跑貨源走 prerelease、三波一波一個 PR、token 來源維持原本的 release 不換）。</li>
+    <li><strong>飄移結案</strong>：一條產品線 16 個交付區逐一盤點 — 10 個在同一版、零孤兒、lock 與實測一致；另外 6 個本來就沒有該層規則。四個驗收節點全數通過。</li>
+    <li><strong>新版本同步上版</strong>：元件庫新版推進 7 個交付區與 5 個協作區；四個平台的交付骨架補上生成 bundle，讓第一個進去的畫面一開始就在對的版本上，不必再手抄一次。</li>
+    <li><strong>綁定檢查改 ratchet</strong>：設計檔的 token 綁定與元件 CSS 讀的 token 比對改成只准變好不准變壞，並修掉既有的失效選擇器。</li>
+    <li><strong>把 1,239 行的計畫拆成四份各有職責的施工手冊</strong>，過程中補掉四個會讓冷啟動 session 卡住的空白（同步沒有範圍開關、第一波的「零差異」會與字型驗收打架、第三波名單混入凍結資料夾、沒人負責的一次性抽檔步驟）。</li>
+  </ul>
+</div>
+
+<div class="project work">
+  <h3>遠端批次回退功能 — 設計到可上版 <span class="repo">company-internal，repo 名不公開</span> <span class="stat">UED・前端 prototype・在地化</span></h3>
+  <p class="desc">以 UED 身分負責一個遠端批次操作功能，從設計依據、後端 contract 查證、前端 prototype 到文案接線與介面重構。</p>
+  <ul>
+    <li><strong>先查 code 與 contract 再談設計</strong>：確認既有元件早就內建需要的互動（固定表頭、排序、分頁、通知、Modal），問題是示範頁沒把能力畫出來，不是要新做；釐清 i18n key 就是英文原文、在地化交付只需交英文定稿；時區來源與格式直接從程式查到，省下一輪問工程。</li>
+    <li><strong>與後端逐項對需求</strong>：一項加欄位的請求被否決（數字在該時點算不準），另一項計數器需求談成並定義欄位；超過一萬兩千筆的切檔規則改以常駐說明＋對話框提示＋完成訊息三處同時講清楚。</li>
+    <li><strong>錯誤碼表與文案接線打通</strong>：新錯誤碼表落地、六個新原因碼完成分流定案，四個生成物（prototype、字串表、協作區文件、設計頁）同步一致；字串抽取鏈路接到文案負責人，一輪 writer pass 收 18 條。</li>
+    <li><strong>在真實環境實跑</strong>：元件 API 的假設幾乎全錯，是第三層驗證抓出來的；dev server 在未掛載時會送出原始碼目錄列表，第四層驗證自己會說謊；插入用的 sentinel tag 必須每處唯一，否則同檔第二處插入會覆蓋第一處。</li>
+    <li><strong>介面重構</strong>：改走 hash 路由讓分頁與篩選都進網址（瀏覽器上一頁才回得到前一個畫面）；把兩個分頁退成表格上方的檢視切換，整列去處搬進標題列。</li>
+    <li><strong>自我更正</strong>：對後端行為下過一個錯誤斷言（以為已經會查即時狀態），contract 寫的正好相反；另外兩處「走不通」「文案沒收到」也都是錯的，查證後全部回收並更正四處文件。</li>
+  </ul>
+</div>
+
+<div class="project work">
+  <h3>設計系統 provenance 三層防線 <span class="repo">company-internal，repo 名不公開</span> <span class="stat">防呆・測試・CODEOWNERS</span></h3>
+  <p class="desc">讓「手改檔被生成流程蓋掉」這類事故有機械防線，而不是靠記得。</p>
+  <ul>
+    <li><strong>手改來源搬離生成目錄</strong>：原本把合成設定塞進會被工具覆寫的匯出目錄，改放獨立設定檔，計算邏輯抽成純模組。</li>
+    <li><strong>漂移測試</strong>：以來源檔重算結果比對 build 產物，漂移就讓 CI 紅；格式錯誤直接 throw。49 項測試全綠、產物比對零差異。</li>
+    <li><strong>標記與守門</strong>：生成目錄加上 <code>linguist-generated</code>、加 CODEOWNERS 自動請該目錄的負責人 review。該 repo 沒有分支保護，所以這層只會自動請人看、擋不了合併，已明確記下。</li>
+    <li><strong>快照決定性</strong>：動畫入場幀造成的不決定性從 16 幀降到 1 幀（剩的 1 是已知的數字跳動元件），並修掉暫存目錄衛生問題。</li>
+  </ul>
+</div>
+
+<div class="project work">
+  <h3>交付工具的真 bug 與 PR 流程 <span class="repo">company-internal，repo 名不公開</span> <span class="stat">bug fix・跨團隊 review</span></h3>
+  <p class="desc">接續 11 月的交付 skill，處理一個 CI 抓不到的真 bug 與跨團隊 repo 的合併流程。</p>
+  <ul>
+    <li><strong>抓到前次 WIP 留下的真 bug</strong>：參數順序讓 <code>-z</code> 落在路徑參數之後，被當成 pathspec，導致建立動作對<strong>所有</strong>來源都失敗 — 也就是先前推上去的版本完全不能跑，而 CI 沒有抓到。</li>
+    <li><strong>跨團隊 repo 照 review 流程走</strong>：程式完成但卡在 reviewer，沒有用管理員權限硬合，照該 repo 既有的 review 流程等。</li>
+  </ul>
+</div>
+
+</div><!-- /panel-work -->
+
+<div class="tab-panel" id="panel-personal">
+
+<div class="project personal">
+  <h3>客戶寫手產品 — 轉向線上諮詢 <span class="repo">personal project · multiple sub-repos</span> <span class="stat">本人 ~15 commits · 客戶交付</span></h3>
+  <p class="desc">個人客戶產品專案。本月角色定位從「發文寫手」轉成「以特定口吻做線上客服與初步諮詢」，並補齊方法層的證據來源。</p>
+  <ul>
+    <li><strong>先確認上游授權再轉向</strong>：轉向依據是客戶在工作區留下的明確指示，不是我自己改方向。</li>
+    <li><strong>口吻層與思維層草稿</strong>：口吻層從三個語域的不變核心抽出，加上不漏回與多問題分條列；思維層整理成六個指紋、五個取捨、七個捷徑與反模式清單。</li>
+    <li><strong>A/B 盲選</strong>：五組文稿盲選送出並先存檔再請對方揭曉對照表，門檻訂在五比零才繼續。</li>
+    <li><strong>查證推翻自己的判斷</strong>：先前說「沒有語料來源」是錯的 — 客戶端本來就有數年份的去識別化真人諮詢語料，只是當初為了縮小範圍刻意沒擷取口吻。思維層的證據因此改成語料分析的實際發現，不再是我編的；仍屬二手彙總，已記進缺口清單。</li>
+    <li><strong>查出兩個會卡人的技術事實</strong>：新增段落會讓既有的抽查 SQL 判準不成立（要改跑完整回歸）；寫手端根本不讀範例池，只取語氣四個欄位。</li>
+  </ul>
+</div>
+
+<div class="project personal">
+  <h3>Holylot — 資安盤點與配色改版 <span class="repo">JiaWen-Shen/fortune-stick-web</span> <span class="stat">本人 ~10 commits · 已部署</span></h3>
+  <p class="desc">例行優化檢查擴大成資安盤點，盤出 9 個資安項與 7 個優化項；同日下午做完配色改版第三版。</p>
+  <ul>
+    <li><strong>最重要的一項：限流形同虛設</strong>。流量可直連 origin 完全繞過 CDN，而來源 IP header 可以偽造，所以已設好的成本限流規則根本沒被經過。修法是回源注入共享密鑰 header；驗證方式是直打 origin 配偽造來源 IP，盤點時回 400（進得了 handler），修完回 403。</li>
+    <li><strong>邊緣快取本來一條規則都沒設</strong>：HTML 宣告了長快取但狀態永遠是 DYNAMIC。設好之後靜態頁 MISS→HIT，TTFB 從 0.23–0.38s 降到 0.155–0.280s。</li>
+    <li><strong>其餘</strong>：框架升版、輸入驗證、安全性 header、防 AI 訓練爬蟲、CI actions 升版並釘 SHA、部署後清快取。六個 commit 全部已部署並獨立複驗。</li>
+    <li><strong>自我更正</strong>：說「移除未使用字型會讓 CSS 變小」是錯的，實測反而變大（升版帶來的增量蓋過），已更正進報告。</li>
+    <li><strong>爬蟲規則的三個陷阱</strong>：訓練爬蟲與分享預覽爬蟲名字像但必須一擋一放；裸名 UA 探測會得到錯結論（完整 UA 才比對得到）；兩個 <code>-Extended</code> token 回 200 不是破口，它們根本沒有獨立爬蟲。</li>
+    <li><strong>配色改版 v3</strong>：全站換成中性灰底配霧藍，token／logo／OG 卡／manifest 全套；另修好深色模式撐不過重新整理的問題。挑色用暫時的三案並排比對路由，定案後整段刪掉、沒有進 main。</li>
+  </ul>
+</div>
+
+<div class="project personal">
+  <h3>個人 agent OS 與環境遷移收尾 <span class="repo">JiaWen-Shen/dotclaude</span> <span class="stat">本人 ~49 commits</span></h3>
+  <p class="desc">雲端硬碟搬家的收尾，加上工作流程本身的強化。</p>
+  <ul>
+    <li><strong>查明設定檔反覆被還原的元兇</strong>是雲端同步復活了別台的舊 blob，<strong>不是</strong>每日產生器；加守門腳本（復活舊 blob 自動還原、真 WIP 只記 log、衝突副本只通知不刪），dogfood 三情境＋真實 dry-run 通過。</li>
+    <li><strong>規劃→施工工作流改版</strong>（派四個 subagent 做業界研究後改寫）：施工手冊三層不可變性、驗收標準改 SHALL + GIVEN/WHEN/THEN、驗證分三層、停止條件與回報單機制、假設清單用來區分「規劃沒做好」與「正常 discovery」。</li>
+    <li><strong>遷移殘骸清查</strong>：部分遷移目錄與孤兒 worktree 逐一查依賴再刪，差點誤刪兩個背著 worktree 的目錄。</li>
+    <li><strong>當天記下的三個教訓</strong>：<code>2&gt;/dev/null</code> 吞掉錯誤會把失敗當成功（一天踩三次）；判斷「唯一一份」不能只比相對路徑；目錄 mtime 被遷移全部重設，不可當活動訊號。</li>
+  </ul>
+</div>
+
+<div class="project personal">
+  <h3>公開 worklog 與履歷／作品集站 <span class="repo">JiaWen-Shen/worklog</span> <span class="stat">本人 ~2 commits</span></h3>
+  <p class="desc">把公開的工作紀錄補齊，並開始做對外的履歷與作品集。</p>
+  <ul>
+    <li><strong>補 10／11 月並修正 commit 口徑</strong>：查證 2–8 月皆為「本人 authored」口徑，9 月的全作者數字是唯一例外，回頭補上同口徑數字並保留原值存真；累計數字統一成本人口徑。</li>
+    <li><strong>公開履歷與作品集站起步</strong>：以 LinkedIn 為履歷事實來源、以本 worklog 為作品集來源，中英雙語切換、純靜態無 build system；公開頁不放聯絡方式。</li>
+  </ul>
+</div>
+
+</div><!-- /panel-personal -->
+
+<details class="methodology" id="token-note">
+  <summary>統計方法 / 名稱處理說明</summary>
+  <p><strong>本頁以具體貢獻為主，commit 數為輔。</strong>所列 commit 數的計算方式：逐一掃過本機所有 checkout，在各自當下的 HEAD 上取 2026-12 月、<strong>author 為本人兩個 email 身分</strong>的 no-merge commit，約 179 個。部分遷移目錄中與原目錄重複的 commit 已扣除。未涵蓋本機沒有 checkout 的 repo。</p>
+  <p><strong>口徑說明：</strong>本月參與的跨團隊 monorepo 單月有數千筆全團隊 commit，一律只計本人 authored、team repo 改以角色描述，與 2–8 月及 10–11 月一貫口徑一致。</p>
+  <p><strong>Token / 成本：</strong>12 月只有 <strong>12/20–12/26</strong> 五個工作日的本機 session 紀錄可查，去重後實測約 3.25 億 tokens（同一次回覆在 log 中會重複出現，已依 message id 去重），依官方 API 定價（1 小時快取寫入費率）換算約 USD $227。12 月上半月的 session 紀錄不在本機，<strong>因此這不是月總量，也沒有計入索引頁的累計數字</strong>。實際付費方式為訂閱制，此處的金額是等值換算、不是帳單金額。</p>
+  <p>公司內部 repo、產品代號、同事姓名、客戶內部資料、憑證、Figma／Confluence 識別碼與部署細節已改為 generic description。個人 repo、公開技能名稱與 Holylot 保留；客戶產品內容只保留去識別化的產品線與方法摘要，客戶一律稱「客戶」。</p>
+</details>
+<footer>
+  Generated 2026-12-26 · <a href="https://github.com/JiaWen-Shen/worklog">JiaWen-Shen/worklog</a>
+</footer>
+
+</div>
+<script>
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.tab-panel');
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      tabs.forEach(b => b.classList.toggle('active', b === btn));
+      panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + target));
+      history.replaceState(null, '', '#' + target);
+    });
+  });
+  const hash = location.hash.replace('#', '');
+  if (hash === 'work' || hash === 'personal') {
+    document.querySelector(`.tab-btn[data-tab="${hash}"]`).click();
+  }
+</script>
+</body>
+</html>
